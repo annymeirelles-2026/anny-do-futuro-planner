@@ -1,0 +1,31 @@
+name: Weather planner read-only sync
+
+on:
+  schedule:
+    # 06:30 America/Sao_Paulo (UTC-03:00); GitHub Actions cron is UTC.
+    - cron: "30 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weather-planner-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  forecast:
+    name: Fetch forecast and write Actions summary
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out planner
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch forecast for configured coordinates
+        run: python scripts/weather_forecast.py

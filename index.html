@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f5">
+  <meta name="description" content="Um painel diário acolhedor e flexível para a Anny.">
+  <title>Anny do Futuro — Painel Diário &amp; Bússola Prosa Aí</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app-core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o painel</a>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Anny do Futuro, início">
+      <span class="brand-mark" aria-hidden="true">a.</span>
+      <span><strong>Anny do Futuro</strong><small>Painel Diário &amp; Bússola Prosa Aí</small></span>
+    </a>
+    <span class="private-badge"><span aria-hidden="true">✦</span> Seu espaço, só seu</span>
+  </header>
+
+  <main id="main" class="page-shell">
+    <section class="welcome-row" aria-labelledby="welcome-title">
+      <div>
+        <p class="eyebrow">UM DIA DE CADA VEZ</p>
+        <h1 id="welcome-title">Bom dia, Anny <span aria-hidden="true">☀️</span></h1>
+        <p class="welcome-copy">Seu futuro não pede pressa. Vamos escolher o próximo passo com carinho.</p>
+      </div>
+      <button id="export-ics" class="button button-outline" type="button">
+        <span aria-hidden="true">↗</span> Exportar dia
+      </button>
+    </section>
+
+    <section class="date-toolbar card" aria-label="Navegação de data">
+      <button id="previous-day" class="icon-button" type="button" aria-label="Dia anterior">←</button>
+      <div class="date-current">
+        <span class="eyebrow">SEU DIA</span>
+        <button id="date-label" class="date-label date-button" type="button" aria-label="Escolher data"></button>
+        <input id="date-picker" class="visually-hidden" type="date" tabindex="-1" aria-label="Escolher data">
+      </div>
+      <button id="next-day" class="icon-button" type="button" aria-label="Próximo dia">→</button>
+      <button id="today-button" class="today-button" type="button">Ir para hoje</button>
+    </section>
+
+    <aside class="leave-notice" aria-label="Limite de uso durante o afastamento">
+      <strong>Modo laboratório até 02/02/2027.</strong>
+      <span>Estudo e protótipos pessoais com dados fictícios apenas — sem contatos, clientes, produção, entregas ou serviços pagos. O encerramento do afastamento não ativa produção automaticamente.</span>
+    </aside>
+
+    <section class="card focus-study" aria-labelledby="study-heading">
+      <div class="card-heading">
+        <div>
+          <p class="eyebrow">TRILHA PRÁTICA DO ROBÔ · ESTUDO PRIVADO</p>
+          <p id="study-subject" class="mission-date"></p>
+          <h2 id="study-heading">Matéria de hoje</h2>
+        </div>
+        <span class="study-icon" aria-hidden="true">⌘</span>
+      </div>
+      <h3 id="study-title" class="focus-title"></h3>
+      <p id="study-objective" class="focus-objective"></p>
+      <div class="study-layout">
+        <div class="study-content">
+          <h3>O que estudar</h3>
+          <ul id="study-concepts" class="concept-list"></ul>
+          <h3>Prática guiada</h3>
+          <ol id="study-steps" class="study-steps"></ol>
+        </div>
+        <aside class="study-workspace">
+          <p class="eyebrow">RESULTADO ESPERADO</p>
+          <p id="study-deliverable" class="study-deliverable"></p>
+          <div class="study-progress-track" role="progressbar" aria-label="Progresso da prática de hoje" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="study-progress-fill"></span>
+          </div>
+          <p id="study-progress-caption" class="study-progress-caption"></p>
+          <label for="study-notes" class="notes-label">Minhas anotações privadas</label>
+          <textarea id="study-notes" class="study-notes" rows="5" maxlength="3000" placeholder="Registre dúvidas e aprendizados. Use exemplos inventados; não cole informações de clientes, credenciais ou dados da empresa."></textarea>
+          <small>Salvas somente neste navegador.</small>
+        </aside>
+      </div>
+      <div id="study-links" class="study-links" aria-label="Ferramentas e referências de estudo"></div>
+      <details class="prompt-details">
+        <summary>Preparar um briefing de estudo para o Gemini</summary>
+        <p>O planner não se conecta nem envia conteúdo. Revise o texto e copie manualmente; não cole dados da empresa, de clientes ou credenciais.</p>
+        <label for="gemini-prompt" class="visually-hidden">Briefing privado do tutor</label>
+        <textarea id="gemini-prompt" rows="6"></textarea>
+        <button id="copy-gemini-prompt" class="button button-outline" type="button">Copiar briefing</button>
+      </details>
+    </section>
+
+    <section class="card proposal-parking" aria-labelledby="proposal-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">SEM EXECUÇÃO DURANTE O AFASTAMENTO</p><h2 id="proposal-heading">Estacionamento privado de propostas</h2></div>
+        <span class="proposal-lock" aria-hidden="true">⌑</span>
+      </div>
+      <p class="flex-note">Você não compartilhou propostas específicas, então esta lista começa vazia. Use-a somente para guardar um lembrete para rever depois de 02/02/2027 — sem prazos, contatos, valores ou informações confidenciais. Não cria tarefas nem lembretes de execução.</p>
+      <form id="proposal-form" class="proposal-form">
+        <label for="proposal-title">Lembrete curto <span>(sem nomes ou dados de clientes)</span></label>
+        <input id="proposal-title" type="text" maxlength="90" required placeholder="Ex.: rever ideia de automação para atendimento">
+        <label for="proposal-note">O que quero lembrar para depois <span>(opcional, até 180 caracteres)</span></label>
+        <textarea id="proposal-note" rows="2" maxlength="180" placeholder="Sem contatos, valores, prazos, credenciais ou dados de terceiros."></textarea>
+        <button class="button button-primary" type="submit">Guardar para rever depois</button>
+      </form>
+      <ul id="proposal-list" class="proposal-list" aria-live="polite"></ul>
+    </section>
+
+    <details class="card personal-support">
+      <summary>Rotina pessoal de apoio <span>opcional · pausável · sem tarefas após 21h</span></summary>
+      <div class="support-content">
+    <div class="dashboard-grid">
+      <section id="cycle-card" class="card cycle-card" aria-labelledby="cycle-title">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">SEU RITMO, SEM COBRANÇA</p>
+            <h2 id="cycle-title">Bússola do ciclo</h2>
+          </div>
+          <span id="phase-badge" class="phase-badge"></span>
+        </div>
+        <p id="phase-message" class="phase-message"></p>
+        <div class="cycle-meals">
+          <div><span class="meal-icon" aria-hidden="true">🍳</span><p><strong>Pós-movimento</strong><span id="phase-food"></span></p></div>
+          <div><span class="meal-icon" aria-hidden="true">🥤</span><p><strong>Suco da fase</strong><span id="phase-juice"></span></p></div>
+        </div>
+        <p class="quiet-note">Referência informativa, não orientação clínica ou nutricional. Se não fizer sentido para você, pode ignorar.</p>
+      </section>
+
+      <section class="card weather-card" aria-labelledby="weather-heading">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">PLANO FLEXÍVEL</p>
+            <h2 id="weather-heading">Como está o céu?</h2>
+          </div>
+          <span id="weather-icon" class="weather-icon" aria-hidden="true"></span>
+        </div>
+        <p id="weather-copy" class="weather-copy"></p>
+        <button id="weather-toggle" class="button weather-toggle" type="button"></button>
+        <div class="forecast-panel">
+          <p id="weather-forecast-status" role="status" aria-live="polite">Carregando previsão para a região configurada…</p>
+          <p id="weather-forecast-details" class="forecast-details"></p>
+          <button id="weather-retry" class="text-button" type="button" hidden>Tentar carregar novamente</button>
+          <a class="button button-outline windy-link" href="https://www.windy.com/pt/-Menu/menu?thunder,-22.547,-42.642,9" target="_blank" rel="noopener noreferrer">Abrir radar de tempestades no Windy <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="quiet-note">A rotina é um apoio, não uma obrigação. Pule ou adapte qualquer etapa.</p>
+      </section>
+    </div>
+
+    <section class="card progress-card" aria-labelledby="progress-heading">
+      <div class="progress-top">
+        <div><p class="eyebrow">PEQUENOS PASSOS CONTAM</p><h2 id="progress-heading">Seu ritmo de hoje</h2></div>
+        <strong id="progress-value" class="progress-value">0%</strong>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Progresso da rotina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="progress-fill"></span>
+      </div>
+      <p id="progress-caption" class="progress-caption"></p>
+    </section>
+
+    <section class="card timeline-card" aria-labelledby="timeline-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">SUA BÚSSOLA, NÃO UMA COBRANÇA</p><h2 id="timeline-heading">Um passo de cada vez</h2></div>
+        <span class="section-aside">Tudo termina às 21h</span>
+      </div>
+      <p class="flex-note">Esta rotina é flexível e pausável durante a recuperação. Movimento é opcional, não é prescrição. Siga sua orientação de saúde e descanse quando precisar.</p>
+      <ol id="timeline" class="timeline"></ol>
+    </section>
+
+    <section class="card hydration-card" aria-labelledby="water-heading">
+        <div class="card-heading">
+          <div><p class="eyebrow">UM LEMBRETE GENTIL</p><h2 id="water-heading">Hidratação</h2></div>
+          <span class="water-drop" aria-hidden="true">💧</span>
+        </div>
+        <div class="water-amount"><strong id="water-current">0</strong><span> / <span id="water-target">3000</span> ml</span></div>
+        <div class="water-track" role="progressbar" aria-label="Progresso de hidratação" aria-valuemin="0" aria-valuemax="3000" aria-valuenow="0">
+          <span id="water-fill"></span>
+        </div>
+        <div class="water-actions" aria-label="Adicionar água">
+          <button class="button button-water" data-water="250" type="button">+250 ml</button>
+          <button class="button button-water" data-water="500" type="button">+500 ml</button>
+          <button id="water-reset" class="text-button" type="button">Zerar</button>
+        </div>
+        <details class="settings-details">
+          <summary>Personalizar meta diária</summary>
+          <div class="goal-controls">
+            <label for="water-goal">Meta em ml</label>
+            <input id="water-goal" type="number" min="250" max="20000" step="250" inputmode="numeric">
+            <button id="save-water-goal" class="button button-small" type="button">Salvar</button>
+          </div>
+        </details>
+        <p class="quiet-note">Meta configurável, não prescritiva. Siga orientação de saúde, especialmente se tiver restrição de líquidos.</p>
+    </section>
+      </div>
+    </details>
+
+    <details class="card tutorial-card">
+      <summary><span class="tutorial-sparkle" aria-hidden="true">✦</span> Uma bússola para usar este painel</summary>
+      <div class="tutorial-content">
+        <p>O bloco principal é uma trilha semanal reutilizável para estudar a arquitetura informada: n8n, Gemini, PostgreSQL, Evolution API, guardrails e handoff. Marque os exercícios, registre notas e abra materiais de referência quando quiser.</p>
+        <p>Os links para n8n, Gemini e NotebookLM apenas abrem esses serviços. Não há OAuth, conexão, sincronização ou envio de dados pelo planner. Revise e anonimize qualquer conteúdo antes de copiar manualmente.</p>
+        <p>O afastamento informado vai até 02/02/2027. Até lá, o planner limita a trilha a estudo privado e protótipos fictícios, sem prospecção, contato com clientes, produção, publicação comercial, entregas ou serviços pagos. Não há propostas específicas registradas; a caixa privada não executa tarefas e não ativa trabalho após essa data.</p>
+      </div>
+    </details>
+    <p class="privacy-footer"><span aria-hidden="true">♡</span> Seus dados pessoais ficam neste dispositivo. Nenhuma informação de saúde, ciclo ou hidratação é enviada para serviços externos.</p>
+    <p id="status-message" class="visually-hidden" role="status" aria-live="polite"></p>
+  </main>
+  <footer class="site-footer">Prosa Aí <span aria-hidden="true">·</span> feito com cuidado, um dia de cada vez</footer>
+</body>
+</html>

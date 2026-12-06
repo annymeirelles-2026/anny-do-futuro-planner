@@ -1,0 +1,47 @@
+name: Registro de estudo privado
+description: Registre um exercício individual com dados fictícios, sem prazo de entrega.
+title: "[Estudo] "
+labels:
+  - study
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use este formulário somente para estudo privado e protótipos fictícios. Não inclua dados de clientes, contatos, valores, credenciais ou informações confidenciais. Não é uma autorização de produção ou tarefa comercial.
+  - type: input
+    id: study-date
+    attributes:
+      label: Data do estudo
+      description: Data de referência, sem prazo de entrega.
+      placeholder: AAAA-MM-DD
+    validations:
+      required: false
+  - type: dropdown
+    id: study-track
+    attributes:
+      label: Trilha
+      options:
+        - n8n e Webhooks
+        - Gemini e Engenharia de Prompt
+        - PostgreSQL e memória
+        - Handoff e guardrails
+        - Evolution API (somente documentação/mock)
+        - Testes e observabilidade
+        - Revisão ou descanso
+    validations:
+      required: true
+  - type: textarea
+    id: learning-goal
+    attributes:
+      label: O que quero entender
+      description: Uma pergunta ou conceito de estudo, não uma entrega para cliente.
+      placeholder: Explique o conceito usando um exemplo inteiramente fictício.
+    validations:
+      required: true
+  - type: textarea
+    id: safe-exercise
+    attributes:
+      label: Exercício opcional e resultado observado
+      description: Sem credenciais, produção, publicação ou contato real.
+    validations:
+      required: false

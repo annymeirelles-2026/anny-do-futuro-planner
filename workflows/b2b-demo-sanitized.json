@@ -1,0 +1,75 @@
+{
+  "name": "Prosa Aí - Entrada fictícia para estudo",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "5f930040-9b41-4e1b-8d15-c4b6c23bd3a1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e8f1240a-4a2d-4c6a-9c70-78bbf91e9152",
+              "name": "remoteJid",
+              "value": "demo-001",
+              "type": "string"
+            },
+            {
+              "id": "df7c63ac-6b99-4e15-8c11-8c16ad213178",
+              "name": "text",
+              "value": "Quero conhecer o serviço fictício",
+              "type": "string"
+            },
+            {
+              "id": "de7b8d61-4697-4e49-99d5-20ec6a17f6bd",
+              "name": "receivedAt",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d3298ab5-24f3-4985-8ac4-adbb0b2056f1",
+      "name": "Dados inteiramente fictícios",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        500,
+        300
+      ],
+      "notes": "Protótipo educativo. Não conectar canais, contas, banco ou credenciais reais."
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Dados inteiramente fictícios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "4b3b012e-9546-452b-ae15-edba0450cc8a",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "pinData": {},
+  "tags": []
+}
