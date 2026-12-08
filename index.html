@@ -143,10 +143,10 @@
             </ul>
           </article>
 
-          <!-- Bloco 4 -->
+          <!-- Bloco 4 + Logística Inteligente da Semana -->
           <article class="flow-card">
             <div class="flow-time">18h30 – 22h30</div>
-            <h3>Bloco 4: Regra dos 15 Min &amp; Desligamento</h3>
+            <h3>Bloco 4: Casa, Logística &amp; Desligamento</h3>
             <ul class="checklist">
               <li>
                 <label class="check-item">
@@ -177,6 +177,23 @@
                 </label>
               </li>
             </ul>
+
+            <!-- Sub-bloco: Logística Inteligente da Semana -->
+            <div class="logistics-subblock" id="weeklyLogisticsModule">
+              <div class="logistics-header">
+                <div>
+                  <span class="logistics-eyebrow">LOGÍSTICA DA SEMANA</span>
+                  <h4 id="logisticsDayTitle">Foco do Dia</h4>
+                </div>
+                <div class="view-toggle" role="group" aria-label="Alternar visualização da logística">
+                  <button type="button" class="toggle-pill active" data-logistics-view="today">Hoje</button>
+                  <button type="button" class="toggle-pill" data-logistics-view="week">Seg–Sáb</button>
+                </div>
+              </div>
+              <div id="logisticsContent">
+                <!-- Preenchido dinamicamente via app.js -->
+              </div>
+            </div>
           </article>
         </div>
       </section>
@@ -315,11 +332,11 @@
         </div>
       </section>
 
-      <!-- ABA 4: CLIMA & RESUMO -->
+      <!-- ABA 4: CLIMA & RESUMO + PAINEL DE METAS EM 5 HORIZONTES -->
       <section id="tab-clima" class="tab-panel" role="tabpanel">
         <div class="section-intro">
-          <h2>Clima em Cabo Frio &amp; Resumo</h2>
-          <p>Condições locais para treino ao ar livre e gestão do seu progresso.</p>
+          <h2>Clima, Horizontes &amp; Resumo</h2>
+          <p>Condições locais em Cabo Frio, acompanhamento de metas e exportação.</p>
         </div>
 
         <!-- Card Clima Cabo Frio -->
@@ -337,6 +354,43 @@
           </div>
         </div>
 
+        <!-- NOVO: Painel de Metas em 5 Horizontes -->
+        <div class="card-box horizons-card">
+          <div class="horizons-top">
+            <div>
+              <h3>Horizonte de Metas</h3>
+              <p class="card-sub">Alinhamento do dia a dia com a visão 2027–2029.</p>
+            </div>
+            <span class="horizon-counter" id="horizonProgressBadge">0/0</span>
+          </div>
+
+          <!-- Pílulas de Navegação Interna -->
+          <div class="horizon-pills" role="tablist" aria-label="Horizontes temporais de metas">
+            <button type="button" class="horizon-pill active" data-horizon="diarias">Diárias</button>
+            <button type="button" class="horizon-pill" data-horizon="semanais">Semanais</button>
+            <button type="button" class="horizon-pill" data-horizon="mensais">Mensais</button>
+            <button type="button" class="horizon-pill" data-horizon="semestrais">Semestrais</button>
+            <button type="button" class="horizon-pill" data-horizon="anual">Anual</button>
+          </div>
+
+          <!-- Formulário para adicionar nova meta no horizonte ativo -->
+          <form class="add-goal-form" id="addGoalForm">
+            <input
+              type="text"
+              id="newGoalInput"
+              placeholder="Adicionar meta neste horizonte..."
+              aria-label="Nova meta"
+              maxlength="140"
+            />
+            <button type="submit" class="btn-primary add-goal-btn">+ Adicionar</button>
+          </form>
+
+          <!-- Lista editável e interativa de metas -->
+          <ul class="goals-list" id="horizonGoalsList">
+            <!-- Preenchido via app.js -->
+          </ul>
+        </div>
+
         <!-- Resumo Consolidado -->
         <div class="card-box">
           <h3>Resumo de Consistência</h3>
@@ -345,6 +399,7 @@
             <li>Hidratação Hoje: <strong id="sumWater">0.0 L / 2.8 L</strong></li>
             <li>Meta Proteica: <strong id="sumProtein">0/4 refeições</strong></li>
             <li>Pilotos Prosa Aí: <strong id="sumPilots">0/15 etapas</strong></li>
+            <li>Metas no Horizonte Ativo: <strong id="sumHorizons">0/0</strong></li>
           </ul>
 
           <div class="action-buttons">
@@ -352,7 +407,7 @@
               📥 Exportar Progresso (.txt)
             </button>
             <button type="button" class="btn-danger full-btn" id="resetDayBtn">
-              🔄 Resetar Dia (Manter Pilotos)
+              🔄 Resetar Dia (Manter Pilotos &amp; Metas)
             </button>
           </div>
         </div>
