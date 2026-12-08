@@ -1,32 +1,38 @@
 :root {
-  --bg-page: #f5f5f2;
-  --bg-card: #ffffff;
-  --bg-soft: #eceee9;
+  --bg-linen: #f7f4ef;
+  --bg-card: #fcfbf8;
+  --bg-sand: #efeae1;
   --sage-primary: #4a6b5d;
-  --sage-dark: #375247;
-  --sage-light: #e2eae6;
-  --graphite: #2b302e;
-  --text-muted: #646b68;
-  --border-color: #dce0dc;
-  --danger: #b54b4b;
-  --radius-lg: 16px;
+  --sage-dark: #365246;
+  --sage-soft: #e4ece8;
+  --graphite: #262b29;
+  --text-muted: #626966;
+  --gold-accent: #b89758;
+  --gold-soft: #f4ede0;
+  --border-subtle: #e2dcd2;
+  --danger: #b24a4a;
+  --radius-lg: 18px;
   --radius-md: 12px;
-  --shadow-sm: 0 2px 10px rgba(43, 48, 46, 0.05);
+  --shadow-soft: 0 4px 18px rgba(38, 43, 41, 0.05);
 }
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-  background-color: var(--bg-page);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-linen);
   color: var(--graphite);
   line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  padding-bottom: 36px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+
+h1, h2, .compass-quote {
+  font-family: "Cormorant Garamond", Georgia, serif;
 }
 
 .app-container {
@@ -35,13 +41,17 @@ body {
   padding: 16px;
 }
 
+.hidden {
+  display: none !important;
+}
+
 /* Cabeçalho */
 .app-header {
   background: var(--bg-card);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 18px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-soft);
   margin-bottom: 14px;
 }
 
@@ -53,31 +63,33 @@ body {
   margin-bottom: 14px;
 }
 
-.badge-tag {
+.badge-gold {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--sage-primary);
-  background: var(--sage-light);
+  letter-spacing: 0.08em;
+  color: #8c6d32;
+  background: var(--gold-soft);
+  border: 1px solid rgba(184, 151, 88, 0.35);
   padding: 4px 10px;
   border-radius: 999px;
   margin-bottom: 6px;
 }
 
 .app-header h1 {
-  font-size: 1.35rem;
+  font-size: 1.65rem;
   font-weight: 700;
+  line-height: 1.15;
   color: var(--graphite);
 }
 
 .header-date {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--text-muted);
-  background: var(--bg-soft);
-  padding: 6px 10px;
-  border-radius: 8px;
+  background: var(--bg-sand);
+  padding: 6px 12px;
+  border-radius: 10px;
   white-space: nowrap;
 }
 
@@ -90,7 +102,7 @@ body {
 .progress-info {
   display: flex;
   justify-content: space-between;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--text-muted);
 }
 
@@ -101,7 +113,7 @@ body {
 .progress-bar-bg {
   width: 100%;
   height: 10px;
-  background: var(--bg-soft);
+  background: var(--bg-sand);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -109,12 +121,194 @@ body {
 .progress-bar-fill {
   height: 100%;
   width: 0%;
-  background: var(--sage-primary);
+  background: linear-gradient(90deg, var(--sage-primary), var(--gold-accent));
   border-radius: 999px;
   transition: width 0.3s ease;
 }
 
-/* Abas de Navegação (Mobile-first) */
+/* 1. Card Ciclo Menstrual & Suco Funcional */
+.cycle-hero-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--gold-accent);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 14px;
+}
+
+.cycle-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.cycle-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--sage-primary);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.cycle-hero-card h2 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--graphite);
+  line-height: 1.2;
+}
+
+.btn-ghost-sm {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-linen);
+  color: var(--graphite);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cycle-config-panel {
+  background: var(--bg-linen);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin: 10px 0 12px;
+}
+
+.config-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.config-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.config-field input {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 0.92rem;
+  color: var(--graphite);
+}
+
+.cycle-energy-text {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.juice-highlight-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--sage-soft);
+  border: 1px solid rgba(74, 107, 93, 0.22);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.juice-icon {
+  font-size: 1.7rem;
+  flex-shrink: 0;
+}
+
+.juice-info strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--sage-dark);
+  margin-bottom: 2px;
+}
+
+.juice-info p {
+  font-size: 0.85rem;
+  color: var(--graphite);
+}
+
+/* 2. Banner Filosófico & Místico */
+.compass-banner {
+  background: linear-gradient(145deg, #2b3330 0%, #374640 100%);
+  color: #f7f4ef;
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(184, 151, 88, 0.35);
+}
+
+.compass-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ring-pill,
+.wheel-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.ring-pill {
+  background: rgba(184, 151, 88, 0.22);
+  color: #f3dfb6;
+  border: 1px solid rgba(184, 151, 88, 0.4);
+}
+
+.wheel-pill {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e4ece8;
+}
+
+.compass-quote {
+  font-size: 1.22rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.compass-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 10px;
+  font-size: 0.78rem;
+  color: #cfd8d4;
+}
+
+.link-action {
+  background: none;
+  border: none;
+  color: #f3dfb6;
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+/* 3. Abas de Navegação (Mobile-First) */
 .tab-nav {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -122,40 +316,36 @@ body {
   margin-bottom: 16px;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 640px) {
   .tab-nav {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 
 .tab-btn {
-  min-height: 46px;
-  padding: 10px 12px;
-  border: 1px solid var(--border-color);
+  min-height: 48px;
+  padding: 10px 10px;
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   background: var(--bg-card);
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-}
-
-.tab-btn:hover {
-  border-color: var(--sage-primary);
-  color: var(--graphite);
 }
 
 .tab-btn.active {
   background: var(--sage-primary);
   border-color: var(--sage-primary);
   color: #ffffff;
+  box-shadow: 0 3px 10px rgba(74, 107, 93, 0.25);
 }
 
 /* Painéis */
 .tab-panel {
   display: none;
-  animation: fadeIn 0.2s ease;
+  animation: fadeIn 0.22s ease;
 }
 
 .tab-panel.active {
@@ -172,7 +362,7 @@ body {
 }
 
 .section-intro h2 {
-  font-size: 1.15rem;
+  font-size: 1.45rem;
   margin-bottom: 2px;
 }
 
@@ -181,7 +371,7 @@ body {
   color: var(--text-muted);
 }
 
-/* Organograma / Timeline */
+/* Cards & Timeline */
 .flow-timeline {
   display: flex;
   flex-direction: column;
@@ -192,10 +382,10 @@ body {
 .card-box,
 .metric-card {
   background: var(--bg-card);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 16px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-soft);
 }
 
 .flow-card {
@@ -203,21 +393,22 @@ body {
 }
 
 .flow-time {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--sage-primary);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   margin-bottom: 4px;
 }
 
 .flow-card h3,
 .card-box h3 {
-  font-size: 1.02rem;
+  font-size: 1.04rem;
+  font-weight: 700;
   margin-bottom: 10px;
 }
 
-/* Checklists grandes para toque no iPhone */
+/* Checklists confortáveis para toque no iPhone */
 .checklist,
 .pilot-steps {
   list-style: none;
@@ -230,33 +421,39 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 44px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: var(--bg-page);
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-linen);
+  border: 1px solid transparent;
   cursor: pointer;
   user-select: none;
-  font-size: 0.93rem;
+  font-size: 0.92rem;
+  transition: border-color 0.2s ease;
+}
+
+.check-item:hover {
+  border-color: var(--border-subtle);
 }
 
 .check-item input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   accent-color: var(--sage-primary);
   flex-shrink: 0;
   cursor: pointer;
 }
 
-.check-item input[type="checkbox"]:checked ~ span:last-child {
+.check-item input[type="checkbox"]:checked + span {
   text-decoration: line-through;
   color: var(--text-muted);
 }
 
-/* Sub-bloco Logística Inteligente da Semana */
+/* Sub-bloco Logística da Semana */
 .logistics-subblock {
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px dashed var(--border-color);
+  border-top: 1px dashed var(--border-subtle);
 }
 
 .logistics-header {
@@ -270,20 +467,20 @@ body {
 
 .logistics-eyebrow {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  color: var(--sage-primary);
+  letter-spacing: 0.06em;
+  color: #8c6d32;
 }
 
 .logistics-header h4 {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   color: var(--graphite);
 }
 
 .view-toggle {
   display: inline-flex;
-  background: var(--bg-soft);
+  background: var(--bg-sand);
   padding: 3px;
   border-radius: 10px;
   gap: 4px;
@@ -299,21 +496,20 @@ body {
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
 }
 
 .toggle-pill.active {
-  background: var(--bg-card);
+  background: #ffffff;
   color: var(--sage-dark);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
 .logistics-focus-banner {
-  background: var(--sage-light);
-  color: var(--sage-dark);
+  background: var(--gold-soft);
+  color: #6f5422;
   padding: 10px 12px;
   border-radius: 10px;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
   margin-bottom: 10px;
 }
@@ -325,15 +521,15 @@ body {
 }
 
 .week-day-box {
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 10px 12px;
-  background: var(--bg-card);
+  background: #ffffff;
 }
 
 .week-day-box.is-today {
   border-color: var(--sage-primary);
-  background: #f9fbfa;
+  background: #f8fbf9;
 }
 
 .week-day-header {
@@ -341,11 +537,11 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
 }
 
 .today-chip {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   background: var(--sage-primary);
   color: #ffffff;
@@ -353,7 +549,7 @@ body {
   border-radius: 999px;
 }
 
-/* Aba 2: Corpo & Métricas */
+/* Aba 2: Corpo, Água, Proteína & Treinos */
 .metrics-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -385,7 +581,7 @@ body {
 .mini-bar-bg {
   width: 100%;
   height: 8px;
-  background: var(--bg-soft);
+  background: var(--bg-sand);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -407,11 +603,11 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 6px 10px;
-  background: var(--bg-page);
-  border-radius: 8px;
-  font-size: 0.85rem;
+  background: var(--bg-linen);
+  border-radius: 10px;
+  font-size: 0.84rem;
   cursor: pointer;
 }
 
@@ -421,7 +617,18 @@ body {
   accent-color: var(--sage-primary);
 }
 
-/* Seletor de Treinos */
+.juice-detail-card {
+  margin-bottom: 14px;
+  border-left: 4px solid var(--gold-accent);
+}
+
+.juice-ingredients {
+  font-weight: 600;
+  color: var(--sage-dark);
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+
 .workout-selector {
   display: grid;
   grid-template-columns: 1fr;
@@ -436,19 +643,19 @@ body {
 }
 
 .workout-tab {
-  min-height: 44px;
+  min-height: 48px;
   padding: 10px;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   background: var(--bg-card);
   color: var(--graphite);
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   cursor: pointer;
 }
 
 .workout-tab.active {
-  background: var(--sage-light);
+  background: var(--sage-soft);
   border-color: var(--sage-primary);
   color: var(--sage-dark);
 }
@@ -462,8 +669,8 @@ body {
 }
 
 .exercise-item {
-  padding: 10px 12px;
-  background: var(--bg-page);
+  padding: 12px;
+  background: var(--bg-linen);
   border-radius: 10px;
   display: flex;
   justify-content: space-between;
@@ -478,7 +685,7 @@ body {
   white-space: nowrap;
 }
 
-/* Aba 3: Prosa Aí & Finanças */
+/* Aba 3: Finanças, Pilotos & Visão */
 .finance-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -494,7 +701,7 @@ body {
 
 .finance-card {
   background: var(--bg-card);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 16px;
   display: flex;
@@ -507,11 +714,11 @@ body {
 }
 
 .finance-card.prosperity {
-  border-top: 4px solid var(--sage-primary);
+  border-top: 4px solid var(--gold-accent);
 }
 
 .finance-label {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
   font-weight: 600;
 }
@@ -540,7 +747,7 @@ body {
 
 .pilot-group {
   padding-top: 12px;
-  border-top: 1px solid var(--border-color);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .pilot-group:first-child {
@@ -554,14 +761,18 @@ body {
   margin-bottom: 8px;
 }
 
-/* Aba 4: Clima, Horizontes de Metas & Botões */
+.vision-card {
+  border-top: 4px solid var(--sage-primary);
+}
+
+/* Aba 4: Clima & Resumo Semanal */
 .weather-card {
-  background: linear-gradient(135deg, #4a6b5d 0%, #375247 100%);
+  background: linear-gradient(135deg, #4a6b5d 0%, #344e43 100%);
   color: #ffffff;
   border-radius: var(--radius-lg);
   padding: 20px;
   margin-bottom: 14px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-soft);
 }
 
 .weather-main {
@@ -577,14 +788,13 @@ body {
 }
 
 .weather-temp {
-  font-size: 2rem;
+  font-size: 2.1rem;
   font-weight: 700;
   margin: 4px 0;
 }
 
 .weather-desc {
   font-size: 0.95rem;
-  opacity: 0.95;
 }
 
 .weather-icon {
@@ -598,163 +808,34 @@ body {
   border-radius: 10px;
 }
 
-/* Painel de Metas em 5 Horizontes */
-.horizons-card {
-  margin-bottom: 14px;
-}
-
-.horizons-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.horizons-top h3 {
-  margin-bottom: 2px;
-}
-
-.horizon-counter {
-  background: var(--sage-light);
-  color: var(--sage-dark);
-  font-size: 0.82rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.horizon-pills {
-  display: flex;
+.week-consistency-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
   gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 6px;
-  margin-bottom: 12px;
-  -webkit-overflow-scrolling: touch;
+  margin-bottom: 16px;
 }
 
-.horizon-pill {
-  min-height: 40px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border-color);
-  background: var(--bg-page);
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.horizon-pill.active {
-  background: var(--sage-primary);
-  border-color: var(--sage-primary);
-  color: #ffffff;
-}
-
-.add-goal-form {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.add-goal-form input {
-  flex: 1;
-  min-height: 44px;
-  padding: 10px 12px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  background: var(--bg-page);
-  font-size: 0.92rem;
-  color: var(--graphite);
-}
-
-.add-goal-form input:focus {
-  outline: none;
-  border-color: var(--sage-primary);
-  background: #ffffff;
-}
-
-.add-goal-btn {
-  padding: 10px 14px;
-  white-space: nowrap;
-}
-
-.goals-list {
-  list-style: none;
+.day-badge {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.goal-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 46px;
-  padding: 8px 10px;
-  background: var(--bg-page);
-  border-radius: 10px;
-}
-
-.goal-main {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: 1;
-  min-width: 0;
-}
-
-.goal-main input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--sage-primary);
-  flex-shrink: 0;
-  cursor: pointer;
-}
-
-.goal-text {
-  font-size: 0.92rem;
-  color: var(--graphite);
-  word-break: break-word;
-  cursor: pointer;
-}
-
-.goal-text.done {
-  text-decoration: line-through;
-  color: var(--text-muted);
-}
-
-.goal-actions {
-  display: flex;
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-.icon-action-btn {
-  min-width: 36px;
-  min-height: 36px;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  background: var(--bg-card);
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  cursor: pointer;
-  display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: 8px 4px;
+  border-radius: 10px;
+  background: var(--bg-linen);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.75rem;
 }
 
-.icon-action-btn:hover {
+.day-badge.active-day {
+  background: var(--sage-soft);
   border-color: var(--sage-primary);
-  color: var(--graphite);
+  color: var(--sage-dark);
+  font-weight: 700;
 }
 
-.icon-action-btn.delete:hover {
-  border-color: var(--danger);
-  color: var(--danger);
+.day-badge.is-today {
+  box-shadow: 0 0 0 2px var(--gold-accent);
 }
 
 .summary-list {
@@ -768,18 +849,20 @@ body {
 .summary-list li {
   display: flex;
   justify-content: space-between;
-  padding: 8px 10px;
-  background: var(--bg-page);
-  border-radius: 8px;
-  font-size: 0.92rem;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--bg-linen);
+  border-radius: 10px;
+  font-size: 0.9rem;
 }
 
-/* Botões */
+/* Botões confortáveis para toque no iPhone */
 .btn-primary,
 .btn-outline,
 .btn-danger {
-  min-height: 46px;
-  padding: 10px 16px;
+  min-height: 48px;
+  padding: 12px 16px;
   border-radius: var(--radius-md);
   font-size: 0.92rem;
   font-weight: 600;
@@ -794,14 +877,14 @@ body {
 }
 
 .btn-outline {
-  background: var(--bg-card);
-  border-color: var(--border-color);
+  background: #ffffff;
+  border-color: var(--border-subtle);
   color: var(--graphite);
 }
 
 .btn-danger {
-  background: #fdf2f2;
-  border-color: #ebc8c8;
+  background: #fdf3f2;
+  border-color: #e9c9c7;
   color: var(--danger);
 }
 
