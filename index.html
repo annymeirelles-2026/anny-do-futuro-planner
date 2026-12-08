@@ -5,6 +5,210 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Anny do Futuro — Planner &amp; Rotina</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Garantia visual para Logística da Semana e Horizontes de Metas */
+    .logistics-subblock {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed #dce0dc;
+    }
+    .logistics-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .logistics-eyebrow {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #4a6b5d;
+    }
+    .logistics-header h4 {
+      font-size: 0.98rem;
+      color: #2b302e;
+    }
+    .view-toggle {
+      display: inline-flex;
+      background: #eceee9;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+    .toggle-pill {
+      min-height: 36px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #646b68;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toggle-pill.active {
+      background: #ffffff;
+      color: #375247;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .logistics-focus-banner {
+      background: #e2eae6;
+      color: #375247;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .week-schedule-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .week-day-box {
+      border: 1px solid #dce0dc;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+    .week-day-box.is-today {
+      border-color: #4a6b5d;
+      background: #f9fbfa;
+    }
+    .week-day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+    .today-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #4a6b5d;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .horizons-card {
+      margin-bottom: 14px;
+    }
+    .horizons-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .horizon-counter {
+      background: #e2eae6;
+      color: #375247;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .horizon-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .horizon-pill {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #dce0dc;
+      background: #f5f5f2;
+      color: #646b68;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .horizon-pill.active {
+      background: #4a6b5d;
+      border-color: #4a6b5d;
+      color: #ffffff;
+    }
+    .add-goal-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .add-goal-form input {
+      flex: 1;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #dce0dc;
+      border-radius: 12px;
+      background: #f5f5f2;
+      font-size: 0.92rem;
+      color: #2b302e;
+    }
+    .goals-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .goal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 46px;
+      padding: 8px 10px;
+      background: #f5f5f2;
+      border-radius: 10px;
+    }
+    .goal-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+    .goal-main input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #4a6b5d;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .goal-text {
+      font-size: 0.92rem;
+      color: #2b302e;
+      word-break: break-word;
+      cursor: pointer;
+    }
+    .goal-text.done {
+      text-decoration: line-through;
+      color: #646b68;
+    }
+    .goal-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .icon-action-btn {
+      min-width: 36px;
+      min-height: 36px;
+      border: 1px solid #dce0dc;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #646b68;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
 </head>
 <body>
   <div class="app-container">
@@ -15,14 +219,14 @@
           <span class="badge-tag">ANNY DO FUTURO • 2027–2029</span>
           <h1>Dia Ideal &amp; Execução</h1>
         </div>
-        <div class="header-date" id="currentDateDisplay">--/--/----</div>
+        <div class="header-date" id="currentDateDisplay">Hoje</div>
       </div>
 
       <!-- Barra de Progresso Global do Dia -->
       <div class="progress-wrapper">
         <div class="progress-info">
           <span>Progresso Diário</span>
-          <strong id="progressText">0% (0/0)</strong>
+          <strong id="progressText">0% (0/13)</strong>
         </div>
         <div class="progress-bar-bg">
           <div class="progress-bar-fill" id="progressBarFill"></div>
@@ -32,16 +236,16 @@
 
     <!-- Navegação das 4 Abas -->
     <nav class="tab-nav" role="tablist" aria-label="Navegação do Planner">
-      <button class="tab-btn active" data-tab="organograma" role="tab" aria-selected="true">
+      <button type="button" class="tab-btn active" data-tab="organograma" role="tab" aria-selected="true">
         1. Organograma
       </button>
-      <button class="tab-btn" data-tab="corpo" role="tab" aria-selected="false">
+      <button type="button" class="tab-btn" data-tab="corpo" role="tab" aria-selected="false">
         2. Corpo &amp; KB
       </button>
-      <button class="tab-btn" data-tab="prosa" role="tab" aria-selected="false">
+      <button type="button" class="tab-btn" data-tab="prosa" role="tab" aria-selected="false">
         3. Prosa Aí
       </button>
-      <button class="tab-btn" data-tab="clima" role="tab" aria-selected="false">
+      <button type="button" class="tab-btn" data-tab="clima" role="tab" aria-selected="false">
         4. Clima &amp; Resumo
       </button>
     </nav>
@@ -143,7 +347,7 @@
             </ul>
           </article>
 
-          <!-- Bloco 4 + Logística Inteligente da Semana -->
+          <!-- Bloco 4 + Rotina Inteligente de Casa & Mercado -->
           <article class="flow-card">
             <div class="flow-time">18h30 – 22h30</div>
             <h3>Bloco 4: Casa, Logística &amp; Desligamento</h3>
@@ -178,12 +382,12 @@
               </li>
             </ul>
 
-            <!-- Sub-bloco: Logística Inteligente da Semana -->
+            <!-- Sub-bloco: Logística Inteligente da Semana (Casa & Mercado) -->
             <div class="logistics-subblock" id="weeklyLogisticsModule">
               <div class="logistics-header">
                 <div>
-                  <span class="logistics-eyebrow">LOGÍSTICA DA SEMANA</span>
-                  <h4 id="logisticsDayTitle">Foco do Dia</h4>
+                  <span class="logistics-eyebrow">LOGÍSTICA DA SEMANA (CASA &amp; MERCADO)</span>
+                  <h4 id="logisticsDayTitle">Limpeza &amp; Organização da Casa</h4>
                 </div>
                 <div class="view-toggle" role="group" aria-label="Alternar visualização da logística">
                   <button type="button" class="toggle-pill active" data-logistics-view="today">Hoje</button>
@@ -191,7 +395,9 @@
                 </div>
               </div>
               <div id="logisticsContent">
-                <!-- Preenchido dinamicamente via app.js -->
+                <div class="logistics-focus-banner">
+                  Seg/Qua/Sex: Limpeza &amp; Organização da Casa • Ter/Qui/Sáb: Pós-Corrida: Fazer Mercado
+                </div>
               </div>
             </div>
           </article>
@@ -205,12 +411,11 @@
           <p>Calistenia + Kettlebell 10kg + Hidratação e Proteína diária.</p>
         </div>
 
-        <!-- Rastreador de Água e Proteína -->
         <div class="metrics-grid">
           <div class="metric-card">
             <div class="metric-header">
               <span>💧 Hidratação (Meta: 2,8L)</span>
-              <strong id="waterDisplay">0.0 L</strong>
+              <strong id="waterDisplay">0.00 L</strong>
             </div>
             <div class="water-controls">
               <button type="button" class="btn-outline" id="waterMinusBtn">- 350ml</button>
@@ -247,7 +452,6 @@
           </div>
         </div>
 
-        <!-- Seletor de Treino -->
         <div class="workout-selector" role="group" aria-label="Selecionar treino do dia">
           <button type="button" class="workout-tab active" data-workout="treinoA">
             Treino A • Glúteos/Pernas
@@ -260,10 +464,7 @@
           </button>
         </div>
 
-        <!-- Detalhes do Treino Selecionado -->
-        <div class="card-box" id="workoutDetailCard">
-          <!-- Preenchido via app.js -->
-        </div>
+        <div class="card-box" id="workoutDetailCard"></div>
       </section>
 
       <!-- ABA 3: PROSA AÍ & CARREIRA -->
@@ -273,7 +474,6 @@
           <p>Validação comercial com 3 clientes-piloto e metas de autonomia financeira.</p>
         </div>
 
-        <!-- Painel de Metas Financeiras -->
         <div class="finance-grid">
           <div class="finance-card safety">
             <span class="finance-label">Piso de Segurança Mensal</span>
@@ -287,13 +487,11 @@
           </div>
         </div>
 
-        <!-- Checklist dos 3 Clientes-Piloto -->
         <div class="card-box">
           <h3>Checklist dos 3 Clientes-Piloto (Prosa Aí)</h3>
           <p class="card-sub">Etapas de validação prática de atendimento e agendamento via WhatsApp + n8n.</p>
 
           <div class="pilot-list" id="pilotClientsContainer">
-            <!-- Cliente 1 -->
             <div class="pilot-group">
               <h4>Cliente-Piloto #1 (Clínica / Saúde / Estética)</h4>
               <div class="pilot-steps">
@@ -305,7 +503,6 @@
               </div>
             </div>
 
-            <!-- Cliente 2 -->
             <div class="pilot-group">
               <h4>Cliente-Piloto #2 (Escritório / Prestador de Serviço)</h4>
               <div class="pilot-steps">
@@ -317,7 +514,6 @@
               </div>
             </div>
 
-            <!-- Cliente 3 -->
             <div class="pilot-group">
               <h4>Cliente-Piloto #3 (Negócio Local / ESG / Reciclagem)</h4>
               <div class="pilot-steps">
@@ -339,13 +535,12 @@
           <p>Condições locais em Cabo Frio, acompanhamento de metas e exportação.</p>
         </div>
 
-        <!-- Card Clima Cabo Frio -->
         <div class="weather-card" id="weatherCard">
           <div class="weather-main">
             <div>
               <span class="weather-city">📍 Cabo Frio, RJ</span>
-              <div class="weather-temp" id="weatherTemp">Carregando...</div>
-              <div class="weather-desc" id="weatherDesc">Buscando previsão local</div>
+              <div class="weather-temp" id="weatherTemp">25°C</div>
+              <div class="weather-desc" id="weatherDesc">Buscando previsão local...</div>
             </div>
             <div class="weather-icon" id="weatherIcon">⛅</div>
           </div>
@@ -361,10 +556,9 @@
               <h3>Horizonte de Metas</h3>
               <p class="card-sub">Alinhamento do dia a dia com a visão 2027–2029.</p>
             </div>
-            <span class="horizon-counter" id="horizonProgressBadge">0/0</span>
+            <span class="horizon-counter" id="horizonProgressBadge">0/3</span>
           </div>
 
-          <!-- Pílulas de Navegação Interna -->
           <div class="horizon-pills" role="tablist" aria-label="Horizontes temporais de metas">
             <button type="button" class="horizon-pill active" data-horizon="diarias">Diárias</button>
             <button type="button" class="horizon-pill" data-horizon="semanais">Semanais</button>
@@ -373,7 +567,6 @@
             <button type="button" class="horizon-pill" data-horizon="anual">Anual</button>
           </div>
 
-          <!-- Formulário para adicionar nova meta no horizonte ativo -->
           <form class="add-goal-form" id="addGoalForm">
             <input
               type="text"
@@ -385,21 +578,17 @@
             <button type="submit" class="btn-primary add-goal-btn">+ Adicionar</button>
           </form>
 
-          <!-- Lista editável e interativa de metas -->
-          <ul class="goals-list" id="horizonGoalsList">
-            <!-- Preenchido via app.js -->
-          </ul>
+          <ul class="goals-list" id="horizonGoalsList"></ul>
         </div>
 
-        <!-- Resumo Consolidado -->
         <div class="card-box">
           <h3>Resumo de Consistência</h3>
           <ul class="summary-list" id="summaryStatsList">
             <li>Rotina Diária: <strong id="sumDaily">0%</strong></li>
-            <li>Hidratação Hoje: <strong id="sumWater">0.0 L / 2.8 L</strong></li>
+            <li>Hidratação Hoje: <strong id="sumWater">0.00 L / 2.80 L</strong></li>
             <li>Meta Proteica: <strong id="sumProtein">0/4 refeições</strong></li>
             <li>Pilotos Prosa Aí: <strong id="sumPilots">0/15 etapas</strong></li>
-            <li>Metas no Horizonte Ativo: <strong id="sumHorizons">0/0</strong></li>
+            <li>Metas no Horizonte Ativo: <strong id="sumHorizons">0/3</strong></li>
           </ul>
 
           <div class="action-buttons">
@@ -415,6 +604,640 @@
     </main>
   </div>
 
-  <script src="app.js"></script>
+  <script>
+    (function () {
+      function initPlanner() {
+        const STORAGE_KEY = "anny_futuro_planner_v2";
+        const LOGISTICS_KEY = "anny_futuro_logistics_v1";
+        const GOALS_KEY = "anny_futuro_goals_v1";
+
+        const WORKOUTS = {
+          treinoA: {
+            title: "Treino A — Glúteos, Pernas & Core (Kettlebell 10kg)",
+            note: "Foco em cadência controlada (3s na descida) para tônus e firmeza.",
+            exercises: [
+              { name: "Agachamento Goblet com Kettlebell 10kg", sets: "4x 12–15" },
+              { name: "Levantamento Terra Romeno (Stiff) KB 10kg", sets: "4x 12" },
+              { name: "Elevação Pélvica Unilateral ou com KB no quadril", sets: "4x 15" },
+              { name: "Afundo Búlgaro ou Recuo Alternado", sets: "3x 10/lado" },
+              { name: "Prancha Abdominal Isométrica + Dead Bug", sets: "3x 40s" }
+            ]
+          },
+          treinoB: {
+            title: "Treino B — Braços, Costas & Postura (Calistenia + KB 10kg)",
+            note: "Fortalecimento escapular, tríceps e postura para horas de trabalho focado.",
+            exercises: [
+              { name: "Remada Unilateral Serrote com Kettlebell 10kg", sets: "4x 12/lado" },
+              { name: "Flexão de Braços (Inclinada ou Solo)", sets: "4x 8–12" },
+              { name: "Desenvolvimento Unilateral de Ombro com KB 10kg", sets: "3x 10/lado" },
+              { name: "Mergulho no Banco/Sofá (Tríceps)", sets: "3x 12–15" },
+              { name: "Halo com Kettlebell 10kg (Mobilidade + Core)", sets: "3x 10/lado" }
+            ]
+          },
+          cardio5k: {
+            title: "Cardio — Corrida 5 km na Orla (Praia do Forte)",
+            note: "Ritmo confortável conversacional (Zona 2) + 5 min de mobilidade articular antes.",
+            exercises: [
+              { name: "Aquecimento: mobilidade de tornozelo, quadril e trote leve", sets: "5 min" },
+              { name: "Corrida contínua 5 km (cadência constante)", sets: "30–35 min" },
+              { name: "Desaquecimento: caminhada + hidratação imediata", sets: "5 min" }
+            ]
+          }
+        };
+
+        const LOGISTICS_MODES = {
+          casa: {
+            badge: "🧹 Limpeza & Organização da Casa",
+            description: "Segundas, Quartas e Sextas: manutenção leve para manter a casa limpa e calma.",
+            items: [
+              { id: "casa_comodo", text: "Organizar 1 cômodo por 15 min com música" },
+              { id: "casa_louca", text: "Recolher louça da pia e roupas fora do lugar" },
+              { id: "casa_superficies", text: "Limpar bancadas, mesa de trabalho e passar pano rápido" }
+            ]
+          },
+          mercado: {
+            badge: "🛒 Pós-Corrida: Fazer Mercado",
+            description: "Terças, Quintas e Sábados: aproveitar a volta da corrida 5km para repor frescos.",
+            items: [
+              { id: "merc_proteinas", text: "Repor proteínas da semana (ovos, sassami/frango, atum/sardinha)" },
+              { id: "merc_hortifruti", text: "Repor frutas, verduras e legumes frescos" },
+              { id: "merc_basicos", text: "Conferir itens básicos (aveia, café, flocão, temperos)" }
+            ]
+          },
+          domingo: {
+            badge: "🌿 Descanso & Planejamento Leve da Semana",
+            description: "Domingo: recuperar energia, curtir praia/natureza e revisar prioridades.",
+            items: [
+              { id: "dom_descanso", text: "Descanso ativo sem cobrança de produtividade" },
+              { id: "dom_revisao", text: "Revisar agenda e prioridades da semana em 15 min" }
+            ]
+          }
+        };
+
+        const WEEK_DAYS_MAP = [
+          { dayIndex: 1, label: "Segunda-feira", mode: "casa" },
+          { dayIndex: 2, label: "Terça-feira", mode: "mercado" },
+          { dayIndex: 3, label: "Quarta-feira", mode: "casa" },
+          { dayIndex: 4, label: "Quinta-feira", mode: "mercado" },
+          { dayIndex: 5, label: "Sexta-feira", mode: "casa" },
+          { dayIndex: 6, label: "Sábado", mode: "mercado" }
+        ];
+
+        const DEFAULT_GOALS = {
+          diarias: [
+            { id: "g_d1", text: "Beber 2,8L de água ao longo do dia", done: false },
+            { id: "g_d2", text: "Cumprir bloco de foco profundo Prosa Aí (08h30–12h30)", done: false },
+            { id: "g_d3", text: "Desligamento digital sem telas às 21h30", done: false }
+          ],
+          semanais: [
+            { id: "g_s1", text: "Concluir 3 treinos de Kettlebell 10kg / Calistenia", done: false },
+            { id: "g_s2", text: "Completar 3 corridas de 5 km na orla", done: false },
+            { id: "g_s3", text: "Executar rotina inteligente de Casa (Seg/Qua/Sex) e Mercado (Ter/Qui/Sáb)", done: false }
+          ],
+          mensais: [
+            { id: "g_m1", text: "Avançar nas etapas de validação dos 3 Clientes-Piloto Prosa Aí", done: false },
+            { id: "g_m2", text: "Atingir e proteger o Piso de Segurança de R$ 2.360/mês", done: false },
+            { id: "g_m3", text: "Manter consistência acima de 80% nos hábitos essenciais", done: false }
+          ],
+          semestrais: [
+            { id: "g_sm1", text: "Consolidar carteira recorrente da Prosa Aí (3 a 5 contratos ativos)", done: false },
+            { id: "g_sm2", text: "Ampliar reserva financeira de transição com aportes mensais", done: false },
+            { id: "g_sm3", text: "Dominar fluxos avançados de n8n, Evolution API e agentes de IA", done: false }
+          ],
+          anual: [
+            { id: "g_a1", text: "Concluir transição completa de carreira com autonomia financeira", done: false },
+            { id: "g_a2", text: "Escalar a Prosa Aí rumo à Meta de Prosperidade (R$ 6.000+/mês)", done: false },
+            { id: "g_a3", text: "Manter saúde, composição corporal e ritmo de corrida 5km consolidados", done: false }
+          ]
+        };
+
+        const defaultState = {
+          checks: {},
+          waterLiters: 0,
+          activeWorkout: "treinoA"
+        };
+
+        function loadJson(key, fallback) {
+          try {
+            const saved = localStorage.getItem(key);
+            return saved ? JSON.parse(saved) : fallback;
+          } catch (e) {
+            return fallback;
+          }
+        }
+
+        let state = { ...defaultState, ...loadJson(STORAGE_KEY, {}) };
+        let logisticsState = {
+          view: "today",
+          checks: {},
+          ...loadJson(LOGISTICS_KEY, {})
+        };
+        let goalsState = {
+          activeHorizon: "diarias",
+          items: JSON.parse(JSON.stringify(DEFAULT_GOALS)),
+          ...loadJson(GOALS_KEY, {})
+        };
+
+        Object.keys(DEFAULT_GOALS).forEach((hKey) => {
+          if (!Array.isArray(goalsState.items[hKey])) {
+            goalsState.items[hKey] = JSON.parse(JSON.stringify(DEFAULT_GOALS[hKey]));
+          }
+        });
+
+        function saveState() {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        function saveLogisticsState() {
+          localStorage.setItem(LOGISTICS_KEY, JSON.stringify(logisticsState));
+        }
+
+        function saveGoalsState() {
+          localStorage.setItem(GOALS_KEY, JSON.stringify(goalsState));
+        }
+
+        // Data atual
+        const dateDisplay = document.getElementById("currentDateDisplay");
+        const now = new Date();
+        const currentDayOfWeek = now.getDay();
+        if (dateDisplay) {
+          dateDisplay.textContent = now.toLocaleDateString("pt-BR", {
+            weekday: "short",
+            day: "2-digit",
+            month: "short"
+          });
+        }
+
+        // Navegação entre as 4 abas
+        const tabButtons = document.querySelectorAll(".tab-btn");
+        const tabPanels = document.querySelectorAll(".tab-panel");
+
+        tabButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = btn.dataset.tab;
+            tabButtons.forEach((b) => {
+              b.classList.remove("active");
+              b.setAttribute("aria-selected", "false");
+            });
+            tabPanels.forEach((p) => p.classList.remove("active"));
+
+            btn.classList.add("active");
+            btn.setAttribute("aria-selected", "true");
+            const targetPanel = document.getElementById("tab-" + target);
+            if (targetPanel) targetPanel.classList.add("active");
+          });
+        });
+
+        // Checkboxes estáticos
+        const staticCheckboxes = document.querySelectorAll('input[type="checkbox"][data-key]');
+
+        function syncCheckboxesFromState() {
+          staticCheckboxes.forEach((cb) => {
+            cb.checked = Boolean(state.checks[cb.dataset.key]);
+          });
+        }
+
+        staticCheckboxes.forEach((cb) => {
+          cb.addEventListener("change", () => {
+            state.checks[cb.dataset.key] = cb.checked;
+            saveState();
+            updateAllMetrics();
+          });
+        });
+
+        // Logística Inteligente (Casa & Mercado)
+        const logisticsDayTitle = document.getElementById("logisticsDayTitle");
+        const logisticsContent = document.getElementById("logisticsContent");
+        const logisticsToggleButtons = document.querySelectorAll("[data-logistics-view]");
+
+        function getTodayModeInfo() {
+          if (currentDayOfWeek === 0) {
+            return { dayLabel: "Domingo", modeKey: "domingo" };
+          }
+          const found = WEEK_DAYS_MAP.find((d) => d.dayIndex === currentDayOfWeek);
+          return {
+            dayLabel: found ? found.label : "Hoje",
+            modeKey: found ? found.mode : "casa"
+          };
+        }
+
+        function renderLogistics() {
+          const view = logisticsState.view || "today";
+          logisticsToggleButtons.forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.logisticsView === view);
+          });
+
+          const todayInfo = getTodayModeInfo();
+          const todayMode = LOGISTICS_MODES[todayInfo.modeKey];
+
+          if (view === "today") {
+            logisticsDayTitle.textContent = todayInfo.dayLabel + " • " + todayMode.badge;
+            const dayKeyPrefix = "day_" + currentDayOfWeek;
+
+            logisticsContent.innerHTML =
+              '<div class="logistics-focus-banner">' +
+              todayMode.description +
+              '</div><ul class="checklist">' +
+              todayMode.items
+                .map((item) => {
+                  const checkId = dayKeyPrefix + "_" + item.id;
+                  const checked = logisticsState.checks[checkId] ? "checked" : "";
+                  return (
+                    '<li><label class="check-item">' +
+                    '<input type="checkbox" data-logistics-key="' +
+                    checkId +
+                    '" ' +
+                    checked +
+                    ' /><span class="checkmark"></span><span>' +
+                    item.text +
+                    "</span></label></li>"
+                  );
+                })
+                .join("") +
+              "</ul>";
+          } else {
+            logisticsDayTitle.textContent = "Semana Completa (Seg–Sáb)";
+            logisticsContent.innerHTML =
+              '<div class="week-schedule-grid">' +
+              WEEK_DAYS_MAP.map((dayObj) => {
+                const mode = LOGISTICS_MODES[dayObj.mode];
+                const isToday = dayObj.dayIndex === currentDayOfWeek;
+                const dayKeyPrefix = "day_" + dayObj.dayIndex;
+                return (
+                  '<div class="week-day-box ' +
+                  (isToday ? "is-today" : "") +
+                  '">' +
+                  '<div class="week-day-header"><strong>' +
+                  dayObj.label +
+                  " — " +
+                  mode.badge +
+                  "</strong>" +
+                  (isToday ? '<span class="today-chip">HOJE</span>' : "") +
+                  '</div><ul class="checklist">' +
+                  mode.items
+                    .map((item) => {
+                      const checkId = dayKeyPrefix + "_" + item.id;
+                      const checked = logisticsState.checks[checkId] ? "checked" : "";
+                      return (
+                        '<li><label class="check-item">' +
+                        '<input type="checkbox" data-logistics-key="' +
+                        checkId +
+                        '" ' +
+                        checked +
+                        ' /><span class="checkmark"></span><span>' +
+                        item.text +
+                        "</span></label></li>"
+                      );
+                    })
+                    .join("") +
+                  "</ul></div>"
+                );
+              }).join("") +
+              "</div>";
+          }
+
+          logisticsContent.querySelectorAll("[data-logistics-key]").forEach((cb) => {
+            cb.addEventListener("change", () => {
+              logisticsState.checks[cb.dataset.logisticsKey] = cb.checked;
+              saveLogisticsState();
+            });
+          });
+        }
+
+        logisticsToggleButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            logisticsState.view = btn.dataset.logisticsView;
+            saveLogisticsState();
+            renderLogistics();
+          });
+        });
+
+        // Painel de Metas em 5 Horizontes
+        const horizonPills = document.querySelectorAll(".horizon-pill");
+        const horizonGoalsList = document.getElementById("horizonGoalsList");
+        const horizonProgressBadge = document.getElementById("horizonProgressBadge");
+        const addGoalForm = document.getElementById("addGoalForm");
+        const newGoalInput = document.getElementById("newGoalInput");
+
+        function escapeHtml(str) {
+          return str
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function renderHorizons() {
+          const activeH = goalsState.activeHorizon || "diarias";
+          horizonPills.forEach((pill) => {
+            pill.classList.toggle("active", pill.dataset.horizon === activeH);
+          });
+
+          const list = goalsState.items[activeH] || [];
+          const doneCount = list.filter((g) => g.done).length;
+          horizonProgressBadge.textContent = doneCount + "/" + list.length + " concluídas";
+          const sumHorizonsEl = document.getElementById("sumHorizons");
+          if (sumHorizonsEl) sumHorizonsEl.textContent = doneCount + "/" + list.length;
+
+          if (list.length === 0) {
+            horizonGoalsList.innerHTML =
+              '<li class="goal-row"><span class="goal-text" style="color:#646b68;">Nenhuma meta cadastrada neste horizonte ainda.</span></li>';
+            return;
+          }
+
+          horizonGoalsList.innerHTML = list
+            .map(
+              (goal) =>
+                '<li class="goal-row" data-goal-id="' +
+                goal.id +
+                '">' +
+                '<div class="goal-main">' +
+                '<input type="checkbox" class="goal-check" ' +
+                (goal.done ? "checked" : "") +
+                ' aria-label="Concluir meta" />' +
+                '<span class="goal-text ' +
+                (goal.done ? "done" : "") +
+                '">' +
+                escapeHtml(goal.text) +
+                "</span></div>" +
+                '<div class="goal-actions">' +
+                '<button type="button" class="icon-action-btn edit" title="Editar">✏️</button>' +
+                '<button type="button" class="icon-action-btn delete" title="Excluir">🗑️</button>' +
+                "</div></li>"
+            )
+            .join("");
+
+          horizonGoalsList.querySelectorAll(".goal-row").forEach((row) => {
+            const id = row.dataset.goalId;
+            const checkbox = row.querySelector(".goal-check");
+            const textEl = row.querySelector(".goal-text");
+            const editBtn = row.querySelector(".edit");
+            const deleteBtn = row.querySelector(".delete");
+
+            if (checkbox) {
+              checkbox.addEventListener("change", () => {
+                const item = goalsState.items[activeH].find((g) => g.id === id);
+                if (item) {
+                  item.done = checkbox.checked;
+                  saveGoalsState();
+                  renderHorizons();
+                }
+              });
+            }
+
+            const handleEdit = () => {
+              const item = goalsState.items[activeH].find((g) => g.id === id);
+              if (!item) return;
+              const updated = window.prompt("Editar meta:", item.text);
+              if (updated !== null && updated.trim() !== "") {
+                item.text = updated.trim();
+                saveGoalsState();
+                renderHorizons();
+              }
+            };
+
+            if (editBtn) editBtn.addEventListener("click", handleEdit);
+            if (textEl) textEl.addEventListener("click", handleEdit);
+
+            if (deleteBtn) {
+              deleteBtn.addEventListener("click", () => {
+                goalsState.items[activeH] = goalsState.items[activeH].filter((g) => g.id !== id);
+                saveGoalsState();
+                renderHorizons();
+              });
+            }
+          });
+        }
+
+        horizonPills.forEach((pill) => {
+          pill.addEventListener("click", () => {
+            goalsState.activeHorizon = pill.dataset.horizon;
+            saveGoalsState();
+            renderHorizons();
+          });
+        });
+
+        addGoalForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const text = newGoalInput.value.trim();
+          if (!text) return;
+          const activeH = goalsState.activeHorizon || "diarias";
+          goalsState.items[activeH].push({
+            id: "g_" + Date.now(),
+            text: text,
+            done: false
+          });
+          newGoalInput.value = "";
+          saveGoalsState();
+          renderHorizons();
+        });
+
+        // Água e Treinos
+        const WATER_GOAL = 2.8;
+        const waterDisplay = document.getElementById("waterDisplay");
+        const waterBarFill = document.getElementById("waterBarFill");
+
+        document.getElementById("waterPlusBtn").addEventListener("click", () => {
+          state.waterLiters = Math.min(5.0, +(state.waterLiters + 0.35).toFixed(2));
+          saveState();
+          updateAllMetrics();
+        });
+
+        document.getElementById("waterMinusBtn").addEventListener("click", () => {
+          state.waterLiters = Math.max(0, +(state.waterLiters - 0.35).toFixed(2));
+          saveState();
+          updateAllMetrics();
+        });
+
+        const workoutTabs = document.querySelectorAll(".workout-tab");
+        const workoutDetailCard = document.getElementById("workoutDetailCard");
+
+        function renderWorkout(key) {
+          const data = WORKOUTS[key] || WORKOUTS.treinoA;
+          workoutTabs.forEach((t) => {
+            t.classList.toggle("active", t.dataset.workout === key);
+          });
+
+          workoutDetailCard.innerHTML =
+            "<h3>" +
+            data.title +
+            '</h3><p class="card-sub">' +
+            data.note +
+            '</p><ul class="exercise-list">' +
+            data.exercises
+              .map(
+                (ex) =>
+                  '<li class="exercise-item"><span>' +
+                  ex.name +
+                  '</span><span class="exercise-sets">' +
+                  ex.sets +
+                  "</span></li>"
+              )
+              .join("") +
+            "</ul>";
+        }
+
+        workoutTabs.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.activeWorkout = btn.dataset.workout;
+            saveState();
+            renderWorkout(state.activeWorkout);
+          });
+        });
+
+        function updateAllMetrics() {
+          const dailyBoxes = Array.from(staticCheckboxes).filter((cb) =>
+            /^b[1-4]_/.test(cb.dataset.key)
+          );
+          const dailyDone = dailyBoxes.filter((cb) => cb.checked).length;
+          const dailyPct = dailyBoxes.length
+            ? Math.round((dailyDone / dailyBoxes.length) * 100)
+            : 0;
+
+          document.getElementById("progressText").textContent =
+            dailyPct + "% (" + dailyDone + "/" + dailyBoxes.length + ")";
+          document.getElementById("progressBarFill").style.width = dailyPct + "%";
+          document.getElementById("sumDaily").textContent =
+            dailyPct + "% (" + dailyDone + "/" + dailyBoxes.length + ")";
+
+          const waterPct = Math.min(100, Math.round((state.waterLiters / WATER_GOAL) * 100));
+          waterDisplay.textContent = state.waterLiters.toFixed(2) + " L";
+          waterBarFill.style.width = waterPct + "%";
+          document.getElementById("sumWater").textContent =
+            state.waterLiters.toFixed(2) + " L / 2.80 L";
+
+          const protBoxes = Array.from(staticCheckboxes).filter((cb) =>
+            cb.dataset.key.startsWith("prot_")
+          );
+          const protDone = protBoxes.filter((cb) => cb.checked).length;
+          document.getElementById("proteinCount").textContent = protDone + "/4 refeições";
+          document.getElementById("sumProtein").textContent = protDone + "/4 refeições";
+
+          const pilotBoxes = Array.from(staticCheckboxes).filter((cb) =>
+            /^p[1-3]_/.test(cb.dataset.key)
+          );
+          const pilotDone = pilotBoxes.filter((cb) => cb.checked).length;
+          document.getElementById("sumPilots").textContent =
+            pilotDone + "/" + pilotBoxes.length + " etapas";
+        }
+
+        async function fetchCaboFrioWeather() {
+          const tempEl = document.getElementById("weatherTemp");
+          const descEl = document.getElementById("weatherDesc");
+          const iconEl = document.getElementById("weatherIcon");
+          const metaEl = document.getElementById("weatherMeta");
+
+          try {
+            const url =
+              "https://api.open-meteo.com/v1/forecast?latitude=-22.8794&longitude=-42.0186&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=America%2FSao_Paulo";
+            const res = await fetch(url);
+            if (!res.ok) throw new Error("Falha na previsão");
+            const data = await res.json();
+            const current = data.current;
+
+            const temp = Math.round(current.temperature_2m);
+            const wind = Math.round(current.wind_speed_10m);
+            const humidity = current.relative_humidity_2m;
+            const code = current.weather_code;
+
+            let label = "Céu parcialmente nublado";
+            let icon = "⛅";
+            if (code === 0) {
+              label = "Céu limpo e ensolarado";
+              icon = "☀️";
+            } else if (code >= 51 && code <= 67) {
+              label = "Chuva leve — priorize treino indoor";
+              icon = "🌧️";
+            } else if (code >= 80) {
+              label = "Pancadas de chuva";
+              icon = "🌦️";
+            }
+
+            tempEl.textContent = temp + "°C";
+            descEl.textContent = label;
+            iconEl.textContent = icon;
+            metaEl.textContent =
+              "Umidade: " +
+              humidity +
+              "% • Vento: " +
+              wind +
+              " km/h — Bom momento para manter a constância.";
+          } catch (err) {
+            tempEl.textContent = "25°C";
+            descEl.textContent = "Cabo Frio • Brisa costeira";
+            iconEl.textContent = "🌊";
+            metaEl.textContent =
+              "Modo offline ativo. Ideal para treino matinal antes das 08h30.";
+          }
+        }
+
+        document.getElementById("resetDayBtn").addEventListener("click", () => {
+          const confirmed = window.confirm(
+            "Deseja zerar os checklists diários, água e proteína de hoje? (O progresso dos 3 Clientes-Piloto e dos Horizontes de Metas será mantido.)"
+          );
+          if (!confirmed) return;
+
+          Object.keys(state.checks).forEach((key) => {
+            if (!/^p[1-3]_/.test(key)) {
+              delete state.checks[key];
+            }
+          });
+          state.waterLiters = 0;
+          saveState();
+          syncCheckboxesFromState();
+          updateAllMetrics();
+        });
+
+        document.getElementById("exportBtn").addEventListener("click", () => {
+          const todayStr = new Date().toLocaleDateString("pt-BR");
+          const horizonLabels = {
+            diarias: "Diárias",
+            semanais: "Semanais",
+            mensais: "Mensais",
+            semestrais: "Semestrais",
+            anual: "Anual"
+          };
+
+          const horizonSummaryLines = Object.keys(horizonLabels).map((hKey) => {
+            const items = goalsState.items[hKey] || [];
+            const done = items.filter((i) => i.done).length;
+            return "  - " + horizonLabels[hKey] + ": " + done + "/" + items.length + " concluídas";
+          });
+
+          const lines = [
+            "=== ANNY DO FUTURO — RESUMO (" + todayStr + ") ===",
+            "Rotina Diária: " + document.getElementById("sumDaily").textContent,
+            "Hidratação: " + state.waterLiters.toFixed(2) + " L / 2.80 L",
+            "Meta Proteica: " + document.getElementById("sumProtein").textContent,
+            "Clientes-Piloto Prosa Aí: " + document.getElementById("sumPilots").textContent,
+            "",
+            "HORIZONTE DE METAS:",
+            ...horizonSummaryLines,
+            "==========================================="
+          ];
+
+          const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+          const link = document.createElement("a");
+          link.href = URL.createObjectURL(blob);
+          link.download = "progresso-anny-" + todayStr.replace(/\//g, "-") + ".txt";
+          link.click();
+          URL.revokeObjectURL(link.href);
+        });
+
+        syncCheckboxesFromState();
+        renderLogistics();
+        renderWorkout(state.activeWorkout);
+        renderHorizons();
+        updateAllMetrics();
+        fetchCaboFrioWeather();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initPlanner);
+      } else {
+        initPlanner();
+      }
+    })();
+  </script>
 </body>
 </html>
