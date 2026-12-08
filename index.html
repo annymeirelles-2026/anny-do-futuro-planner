@@ -1,207 +1,365 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf8f5">
-  <meta name="description" content="Um painel diário acolhedor e flexível para a Anny.">
-  <title>Anny do Futuro — Painel Diário &amp; Bússola Prosa Aí</title>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="app-core.js"></script>
-  <script defer src="app.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Anny do Futuro — Planner &amp; Rotina</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main">Pular para o painel</a>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="Anny do Futuro, início">
-      <span class="brand-mark" aria-hidden="true">a.</span>
-      <span><strong>Anny do Futuro</strong><small>Painel Diário &amp; Bússola Prosa Aí</small></span>
-    </a>
-    <span class="private-badge"><span aria-hidden="true">✦</span> Seu espaço, só seu</span>
-  </header>
-
-  <main id="main" class="page-shell">
-    <section class="welcome-row" aria-labelledby="welcome-title">
-      <div>
-        <p class="eyebrow">UM DIA DE CADA VEZ</p>
-        <h1 id="welcome-title">Bom dia, Anny <span aria-hidden="true">☀️</span></h1>
-        <p class="welcome-copy">Seu futuro não pede pressa. Vamos escolher o próximo passo com carinho.</p>
-      </div>
-      <button id="export-ics" class="button button-outline" type="button">
-        <span aria-hidden="true">↗</span> Exportar dia
-      </button>
-    </section>
-
-    <section class="date-toolbar card" aria-label="Navegação de data">
-      <button id="previous-day" class="icon-button" type="button" aria-label="Dia anterior">←</button>
-      <div class="date-current">
-        <span class="eyebrow">SEU DIA</span>
-        <button id="date-label" class="date-label date-button" type="button" aria-label="Escolher data"></button>
-        <input id="date-picker" class="visually-hidden" type="date" tabindex="-1" aria-label="Escolher data">
-      </div>
-      <button id="next-day" class="icon-button" type="button" aria-label="Próximo dia">→</button>
-      <button id="today-button" class="today-button" type="button">Ir para hoje</button>
-    </section>
-
-    <aside class="leave-notice" aria-label="Limite de uso durante o afastamento">
-      <strong>Modo laboratório até 02/02/2027.</strong>
-      <span>Estudo e protótipos pessoais com dados fictícios apenas — sem contatos, clientes, produção, entregas ou serviços pagos. O encerramento do afastamento não ativa produção automaticamente.</span>
-    </aside>
-
-    <section class="card focus-study" aria-labelledby="study-heading">
-      <div class="card-heading">
+  <div class="app-container">
+    <!-- Cabeçalho -->
+    <header class="app-header">
+      <div class="header-top">
         <div>
-          <p class="eyebrow">TRILHA PRÁTICA DO ROBÔ · ESTUDO PRIVADO</p>
-          <p id="study-subject" class="mission-date"></p>
-          <h2 id="study-heading">Matéria de hoje</h2>
+          <span class="badge-tag">ANNY DO FUTURO • 2027–2029</span>
+          <h1>Dia Ideal &amp; Execução</h1>
         </div>
-        <span class="study-icon" aria-hidden="true">⌘</span>
+        <div class="header-date" id="currentDateDisplay">--/--/----</div>
       </div>
-      <h3 id="study-title" class="focus-title"></h3>
-      <p id="study-objective" class="focus-objective"></p>
-      <div class="study-layout">
-        <div class="study-content">
-          <h3>O que estudar</h3>
-          <ul id="study-concepts" class="concept-list"></ul>
-          <h3>Prática guiada</h3>
-          <ol id="study-steps" class="study-steps"></ol>
-        </div>
-        <aside class="study-workspace">
-          <p class="eyebrow">RESULTADO ESPERADO</p>
-          <p id="study-deliverable" class="study-deliverable"></p>
-          <div class="study-progress-track" role="progressbar" aria-label="Progresso da prática de hoje" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <span id="study-progress-fill"></span>
-          </div>
-          <p id="study-progress-caption" class="study-progress-caption"></p>
-          <label for="study-notes" class="notes-label">Minhas anotações privadas</label>
-          <textarea id="study-notes" class="study-notes" rows="5" maxlength="3000" placeholder="Registre dúvidas e aprendizados. Use exemplos inventados; não cole informações de clientes, credenciais ou dados da empresa."></textarea>
-          <small>Salvas somente neste navegador.</small>
-        </aside>
-      </div>
-      <div id="study-links" class="study-links" aria-label="Ferramentas e referências de estudo"></div>
-      <details class="prompt-details">
-        <summary>Preparar um briefing de estudo para o Gemini</summary>
-        <p>O planner não se conecta nem envia conteúdo. Revise o texto e copie manualmente; não cole dados da empresa, de clientes ou credenciais.</p>
-        <label for="gemini-prompt" class="visually-hidden">Briefing privado do tutor</label>
-        <textarea id="gemini-prompt" rows="6"></textarea>
-        <button id="copy-gemini-prompt" class="button button-outline" type="button">Copiar briefing</button>
-      </details>
-    </section>
 
-    <section class="card proposal-parking" aria-labelledby="proposal-heading">
-      <div class="section-heading">
-        <div><p class="eyebrow">SEM EXECUÇÃO DURANTE O AFASTAMENTO</p><h2 id="proposal-heading">Estacionamento privado de propostas</h2></div>
-        <span class="proposal-lock" aria-hidden="true">⌑</span>
+      <!-- Barra de Progresso Global do Dia -->
+      <div class="progress-wrapper">
+        <div class="progress-info">
+          <span>Progresso Diário</span>
+          <strong id="progressText">0% (0/0)</strong>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
       </div>
-      <p class="flex-note">Você não compartilhou propostas específicas, então esta lista começa vazia. Use-a somente para guardar um lembrete para rever depois de 02/02/2027 — sem prazos, contatos, valores ou informações confidenciais. Não cria tarefas nem lembretes de execução.</p>
-      <form id="proposal-form" class="proposal-form">
-        <label for="proposal-title">Lembrete curto <span>(sem nomes ou dados de clientes)</span></label>
-        <input id="proposal-title" type="text" maxlength="90" required placeholder="Ex.: rever ideia de automação para atendimento">
-        <label for="proposal-note">O que quero lembrar para depois <span>(opcional, até 180 caracteres)</span></label>
-        <textarea id="proposal-note" rows="2" maxlength="180" placeholder="Sem contatos, valores, prazos, credenciais ou dados de terceiros."></textarea>
-        <button class="button button-primary" type="submit">Guardar para rever depois</button>
-      </form>
-      <ul id="proposal-list" class="proposal-list" aria-live="polite"></ul>
-    </section>
+    </header>
 
-    <details class="card personal-support">
-      <summary>Rotina pessoal de apoio <span>opcional · pausável · sem tarefas após 21h</span></summary>
-      <div class="support-content">
-    <div class="dashboard-grid">
-      <section id="cycle-card" class="card cycle-card" aria-labelledby="cycle-title">
-        <div class="card-heading">
-          <div>
-            <p class="eyebrow">SEU RITMO, SEM COBRANÇA</p>
-            <h2 id="cycle-title">Bússola do ciclo</h2>
-          </div>
-          <span id="phase-badge" class="phase-badge"></span>
+    <!-- Navegação das 4 Abas -->
+    <nav class="tab-nav" role="tablist" aria-label="Navegação do Planner">
+      <button class="tab-btn active" data-tab="organograma" role="tab" aria-selected="true">
+        1. Organograma
+      </button>
+      <button class="tab-btn" data-tab="corpo" role="tab" aria-selected="false">
+        2. Corpo &amp; KB
+      </button>
+      <button class="tab-btn" data-tab="prosa" role="tab" aria-selected="false">
+        3. Prosa Aí
+      </button>
+      <button class="tab-btn" data-tab="clima" role="tab" aria-selected="false">
+        4. Clima &amp; Resumo
+      </button>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="tab-content-area">
+      <!-- ABA 1: ORGANOGRAMA DIÁRIO -->
+      <section id="tab-organograma" class="tab-panel active" role="tabpanel">
+        <div class="section-intro">
+          <h2>Arquitetura do Dia Ideal</h2>
+          <p>Fluxo visual em 4 blocos para proteger energia, foco profundo e descanso.</p>
         </div>
-        <p id="phase-message" class="phase-message"></p>
-        <div class="cycle-meals">
-          <div><span class="meal-icon" aria-hidden="true">🍳</span><p><strong>Pós-movimento</strong><span id="phase-food"></span></p></div>
-          <div><span class="meal-icon" aria-hidden="true">🥤</span><p><strong>Suco da fase</strong><span id="phase-juice"></span></p></div>
+
+        <div class="flow-timeline" id="dailyBlocksContainer">
+          <!-- Bloco 1 -->
+          <article class="flow-card">
+            <div class="flow-time">06h45 – 08h15</div>
+            <h3>Bloco 1: Corpo &amp; Mente</h3>
+            <ul class="checklist">
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" data-key="b1_tela" />
+                  <span class="checkmark"></span>
+                  <span>Despertar sem tela (luz natural + respiração)</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" data-key="b1_cafe" />
+                  <span class="checkmark"></span>
+                  <span>500ml de água + café preto sem açúcar</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" data-key="b1_treino" />
+                  <span class="checkmark"></span>
+                  <span>Treino Calistenia/KB 10kg (30–40 min) ou Corrida 5 km na orla</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" data-key="b1_proteina" />
+                  <span class="checkmark"></span>
+                  <span>Banho + Café da manhã proteico</span>
+                </label>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Bloco 2 -->
+          <article class="flow-card">
+            <div class="flow-time">08h30 – 12h30</div>
+            <h3>Bloco 2: Foco Profundo Prosa Aí</h3>
+            <ul class="checklist">
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" data-key="b2_n8n" />
+                  <span class="checkmark"></span>
+                  <span>Estudo prático e construção de fluxos n8n / IA / GitHub</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" data-key="b2_piloto" />
+                  <span class="checkmark"></span>
+                  <span>Prospecção e ajustes dos 3 clientes-piloto Prosa Aí</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" data-key="b2_deep" />
+                  <span class="checkmark"></span>
+                  <span>Bloco sem notificações (WhatsApp pessoal silenciado)</span>
+                </label>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Bloco 3 -->
+          <article class="flow-card">
+            <div class="flow-time">12h30 – 14h00</div>
+            <h3>Bloco 3: Almoço &amp; Pausa Restauradora</h3>
+            <ul class="checklist">
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" data-key="b3_almoco" />
+                  <span class="checkmark"></span>
+                  <span>Almoço simples, nutritivo e proteico (sem telas)</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" data-key="b3_pausa" />
+                  <span class="checkmark"></span>
+                  <span>Pausa mental de 20 min / caminhada leve ou alongamento</span>
+                </label>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Bloco 4 -->
+          <article class="flow-card">
+            <div class="flow-time">18h30 – 22h30</div>
+            <h3>Bloco 4: Regra dos 15 Min &amp; Desligamento</h3>
+            <ul class="checklist">
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" data-key="b4_15min" />
+                  <span class="checkmark"></span>
+                  <span>Regra dos 15 min: organizar 1 cômodo com música</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" data-key="b4_jantar" />
+                  <span class="checkmark"></span>
+                  <span>Jantar leve e proteico</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" data-key="b4_off" />
+                  <span class="checkmark"></span>
+                  <span>Desligamento digital às 21h30 (sem telas)</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" data-key="b4_sono" />
+                  <span class="checkmark"></span>
+                  <span>Dormir até 22h30 (meta 8h de sono até 06h45)</span>
+                </label>
+              </li>
+            </ul>
+          </article>
         </div>
-        <p class="quiet-note">Referência informativa, não orientação clínica ou nutricional. Se não fizer sentido para você, pode ignorar.</p>
       </section>
 
-      <section class="card weather-card" aria-labelledby="weather-heading">
-        <div class="card-heading">
-          <div>
-            <p class="eyebrow">PLANO FLEXÍVEL</p>
-            <h2 id="weather-heading">Como está o céu?</h2>
+      <!-- ABA 2: CORPO & CALISTENIA -->
+      <section id="tab-corpo" class="tab-panel" role="tabpanel">
+        <div class="section-intro">
+          <h2>Protocolo Anti-Flacidez &amp; Recomposição</h2>
+          <p>Calistenia + Kettlebell 10kg + Hidratação e Proteína diária.</p>
+        </div>
+
+        <!-- Rastreador de Água e Proteína -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-header">
+              <span>💧 Hidratação (Meta: 2,8L)</span>
+              <strong id="waterDisplay">0.0 L</strong>
+            </div>
+            <div class="water-controls">
+              <button type="button" class="btn-outline" id="waterMinusBtn">- 350ml</button>
+              <button type="button" class="btn-primary" id="waterPlusBtn">+ 350ml</button>
+            </div>
+            <div class="mini-bar-bg">
+              <div class="mini-bar-fill" id="waterBarFill"></div>
+            </div>
           </div>
-          <span id="weather-icon" class="weather-icon" aria-hidden="true"></span>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <span>🥩 Meta Proteica (110g–130g/dia)</span>
+              <strong id="proteinCount">0/4 refeições</strong>
+            </div>
+            <div class="protein-pills">
+              <label class="pill-check">
+                <input type="checkbox" data-key="prot_1" />
+                <span>Café (~25g)</span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" data-key="prot_2" />
+                <span>Almoço (~35g)</span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" data-key="prot_3" />
+                <span>Lanche/Whey (~25g)</span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" data-key="prot_4" />
+                <span>Jantar (~35g)</span>
+              </label>
+            </div>
+          </div>
         </div>
-        <p id="weather-copy" class="weather-copy"></p>
-        <button id="weather-toggle" class="button weather-toggle" type="button"></button>
-        <div class="forecast-panel">
-          <p id="weather-forecast-status" role="status" aria-live="polite">Carregando previsão para a região configurada…</p>
-          <p id="weather-forecast-details" class="forecast-details"></p>
-          <button id="weather-retry" class="text-button" type="button" hidden>Tentar carregar novamente</button>
-          <a class="button button-outline windy-link" href="https://www.windy.com/pt/-Menu/menu?thunder,-22.547,-42.642,9" target="_blank" rel="noopener noreferrer">Abrir radar de tempestades no Windy <span aria-hidden="true">↗</span></a>
+
+        <!-- Seletor de Treino -->
+        <div class="workout-selector" role="group" aria-label="Selecionar treino do dia">
+          <button type="button" class="workout-tab active" data-workout="treinoA">
+            Treino A • Glúteos/Pernas
+          </button>
+          <button type="button" class="workout-tab" data-workout="treinoB">
+            Treino B • Braços/Costas
+          </button>
+          <button type="button" class="workout-tab" data-workout="cardio5k">
+            Cardio • 5km Orla
+          </button>
         </div>
-        <p class="quiet-note">A rotina é um apoio, não uma obrigação. Pule ou adapte qualquer etapa.</p>
+
+        <!-- Detalhes do Treino Selecionado -->
+        <div class="card-box" id="workoutDetailCard">
+          <!-- Preenchido via app.js -->
+        </div>
       </section>
-    </div>
 
-    <section class="card progress-card" aria-labelledby="progress-heading">
-      <div class="progress-top">
-        <div><p class="eyebrow">PEQUENOS PASSOS CONTAM</p><h2 id="progress-heading">Seu ritmo de hoje</h2></div>
-        <strong id="progress-value" class="progress-value">0%</strong>
-      </div>
-      <div class="progress-track" role="progressbar" aria-label="Progresso da rotina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <span id="progress-fill"></span>
-      </div>
-      <p id="progress-caption" class="progress-caption"></p>
-    </section>
+      <!-- ABA 3: PROSA AÍ & CARREIRA -->
+      <section id="tab-prosa" class="tab-panel" role="tabpanel">
+        <div class="section-intro">
+          <h2>Prosa Aí &amp; Transição de Carreira</h2>
+          <p>Validação comercial com 3 clientes-piloto e metas de autonomia financeira.</p>
+        </div>
 
-    <section class="card timeline-card" aria-labelledby="timeline-heading">
-      <div class="section-heading">
-        <div><p class="eyebrow">SUA BÚSSOLA, NÃO UMA COBRANÇA</p><h2 id="timeline-heading">Um passo de cada vez</h2></div>
-        <span class="section-aside">Tudo termina às 21h</span>
-      </div>
-      <p class="flex-note">Esta rotina é flexível e pausável durante a recuperação. Movimento é opcional, não é prescrição. Siga sua orientação de saúde e descanse quando precisar.</p>
-      <ol id="timeline" class="timeline"></ol>
-    </section>
-
-    <section class="card hydration-card" aria-labelledby="water-heading">
-        <div class="card-heading">
-          <div><p class="eyebrow">UM LEMBRETE GENTIL</p><h2 id="water-heading">Hidratação</h2></div>
-          <span class="water-drop" aria-hidden="true">💧</span>
-        </div>
-        <div class="water-amount"><strong id="water-current">0</strong><span> / <span id="water-target">3000</span> ml</span></div>
-        <div class="water-track" role="progressbar" aria-label="Progresso de hidratação" aria-valuemin="0" aria-valuemax="3000" aria-valuenow="0">
-          <span id="water-fill"></span>
-        </div>
-        <div class="water-actions" aria-label="Adicionar água">
-          <button class="button button-water" data-water="250" type="button">+250 ml</button>
-          <button class="button button-water" data-water="500" type="button">+500 ml</button>
-          <button id="water-reset" class="text-button" type="button">Zerar</button>
-        </div>
-        <details class="settings-details">
-          <summary>Personalizar meta diária</summary>
-          <div class="goal-controls">
-            <label for="water-goal">Meta em ml</label>
-            <input id="water-goal" type="number" min="250" max="20000" step="250" inputmode="numeric">
-            <button id="save-water-goal" class="button button-small" type="button">Salvar</button>
+        <!-- Painel de Metas Financeiras -->
+        <div class="finance-grid">
+          <div class="finance-card safety">
+            <span class="finance-label">Piso de Segurança Mensal</span>
+            <strong class="finance-value">R$ 2.360 / mês</strong>
+            <small>Custo fixo essencial protegido para transição tranquila</small>
           </div>
-        </details>
-        <p class="quiet-note">Meta configurável, não prescritiva. Siga orientação de saúde, especialmente se tiver restrição de líquidos.</p>
-    </section>
-      </div>
-    </details>
+          <div class="finance-card prosperity">
+            <span class="finance-label">Meta de Prosperidade</span>
+            <strong class="finance-value">R$ 6.000+ / mês</strong>
+            <small>3 a 5 clientes recorrentes + consultoria + reserva</small>
+          </div>
+        </div>
 
-    <details class="card tutorial-card">
-      <summary><span class="tutorial-sparkle" aria-hidden="true">✦</span> Uma bússola para usar este painel</summary>
-      <div class="tutorial-content">
-        <p>O bloco principal é uma trilha semanal reutilizável para estudar a arquitetura informada: n8n, Gemini, PostgreSQL, Evolution API, guardrails e handoff. Marque os exercícios, registre notas e abra materiais de referência quando quiser.</p>
-        <p>Os links para n8n, Gemini e NotebookLM apenas abrem esses serviços. Não há OAuth, conexão, sincronização ou envio de dados pelo planner. Revise e anonimize qualquer conteúdo antes de copiar manualmente.</p>
-        <p>O afastamento informado vai até 02/02/2027. Até lá, o planner limita a trilha a estudo privado e protótipos fictícios, sem prospecção, contato com clientes, produção, publicação comercial, entregas ou serviços pagos. Não há propostas específicas registradas; a caixa privada não executa tarefas e não ativa trabalho após essa data.</p>
-      </div>
-    </details>
-    <p class="privacy-footer"><span aria-hidden="true">♡</span> Seus dados pessoais ficam neste dispositivo. Nenhuma informação de saúde, ciclo ou hidratação é enviada para serviços externos.</p>
-    <p id="status-message" class="visually-hidden" role="status" aria-live="polite"></p>
-  </main>
-  <footer class="site-footer">Prosa Aí <span aria-hidden="true">·</span> feito com cuidado, um dia de cada vez</footer>
+        <!-- Checklist dos 3 Clientes-Piloto -->
+        <div class="card-box">
+          <h3>Checklist dos 3 Clientes-Piloto (Prosa Aí)</h3>
+          <p class="card-sub">Etapas de validação prática de atendimento e agendamento via WhatsApp + n8n.</p>
+
+          <div class="pilot-list" id="pilotClientsContainer">
+            <!-- Cliente 1 -->
+            <div class="pilot-group">
+              <h4>Cliente-Piloto #1 (Clínica / Saúde / Estética)</h4>
+              <div class="pilot-steps">
+                <label class="check-item"><input type="checkbox" data-key="p1_prosp" /><span class="checkmark"></span><span>1. Prospecção &amp; Abordagem</span></label>
+                <label class="check-item"><input type="checkbox" data-key="p1_diag" /><span class="checkmark"></span><span>2. Diagnóstico de gargalos</span></label>
+                <label class="check-item"><input type="checkbox" data-key="p1_n8n" /><span class="checkmark"></span><span>3. Fluxo n8n + Evolution API no ar</span></label>
+                <label class="check-item"><input type="checkbox" data-key="p1_metricas" /><span class="checkmark"></span><span>4. Coleta de métricas (30 dias)</span></label>
+                <label class="check-item"><input type="checkbox" data-key="p1_conv" /><span class="checkmark"></span><span>5. Conversão para contrato recorrente</span></label>
+              </div>
+            </div>
+
+            <!-- Cliente 2 -->
+            <div class="pilot-group">
+              <h4>Cliente-Piloto #2 (Escritório / Prestador de Serviço)</h4>
+              <div class="pilot-steps">
+                <label class="check-item"><input type="checkbox" data-key="p2_prosp" /><span class="checkmark"></span><span>1. Prospecção &amp; Abordagem</span></label>
+                <label class="check-item"><input type="checkbox" data-key="p2_diag" /><span class="checkmark"></span><span>2. Diagnóstico de gargalos</span></label>
+                <label class="check-item"><input type="checkbox" data-key="p2_n8n" /><span class="checkmark"></span><span>3. Fluxo n8n + Evolution API no ar</span></label>
+                <label class="check-item"><input type="checkbox" data-key="p2_metricas" /><span class="checkmark"></span><span>4. Coleta de métricas (30 dias)</span></label>
+                <label class="check-item"><input type="checkbox" data-key="p2_conv" /><span class="checkmark"></span><span>5. Conversão para contrato recorrente</span></label>
+              </div>
+            </div>
+
+            <!-- Cliente 3 -->
+            <div class="pilot-group">
+              <h4>Cliente-Piloto #3 (Negócio Local / ESG / Reciclagem)</h4>
+              <div class="pilot-steps">
+                <label class="check-item"><input type="checkbox" data-key="p3_prosp" /><span class="checkmark"></span><span>1. Prospecção &amp; Abordagem</span></label>
+                <label class="check-item"><input type="checkbox" data-key="p3_diag" /><span class="checkmark"></span><span>2. Diagnóstico de gargalos</span></label>
+                <label class="check-item"><input type="checkbox" data-key="p3_n8n" /><span class="checkmark"></span><span>3. Fluxo n8n + Evolution API no ar</span></label>
+                <label class="check-item"><input type="checkbox" data-key="p3_metricas" /><span class="checkmark"></span><span>4. Coleta de métricas (30 dias)</span></label>
+                <label class="check-item"><input type="checkbox" data-key="p3_conv" /><span class="checkmark"></span><span>5. Conversão para contrato recorrente</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 4: CLIMA & RESUMO -->
+      <section id="tab-clima" class="tab-panel" role="tabpanel">
+        <div class="section-intro">
+          <h2>Clima em Cabo Frio &amp; Resumo</h2>
+          <p>Condições locais para treino ao ar livre e gestão do seu progresso.</p>
+        </div>
+
+        <!-- Card Clima Cabo Frio -->
+        <div class="weather-card" id="weatherCard">
+          <div class="weather-main">
+            <div>
+              <span class="weather-city">📍 Cabo Frio, RJ</span>
+              <div class="weather-temp" id="weatherTemp">Carregando...</div>
+              <div class="weather-desc" id="weatherDesc">Buscando previsão local</div>
+            </div>
+            <div class="weather-icon" id="weatherIcon">⛅</div>
+          </div>
+          <div class="weather-meta" id="weatherMeta">
+            Ideal para corrida na Praia do Forte antes das 08h30.
+          </div>
+        </div>
+
+        <!-- Resumo Consolidado -->
+        <div class="card-box">
+          <h3>Resumo de Consistência</h3>
+          <ul class="summary-list" id="summaryStatsList">
+            <li>Rotina Diária: <strong id="sumDaily">0%</strong></li>
+            <li>Hidratação Hoje: <strong id="sumWater">0.0 L / 2.8 L</strong></li>
+            <li>Meta Proteica: <strong id="sumProtein">0/4 refeições</strong></li>
+            <li>Pilotos Prosa Aí: <strong id="sumPilots">0/15 etapas</strong></li>
+          </ul>
+
+          <div class="action-buttons">
+            <button type="button" class="btn-primary full-btn" id="exportBtn">
+              📥 Exportar Progresso (.txt)
+            </button>
+            <button type="button" class="btn-danger full-btn" id="resetDayBtn">
+              🔄 Resetar Dia (Manter Pilotos)
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
