@@ -252,6 +252,107 @@ body {
   color: var(--text-muted);
 }
 
+/* Sub-bloco Logística Inteligente da Semana */
+.logistics-subblock {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.logistics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.logistics-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--sage-primary);
+}
+
+.logistics-header h4 {
+  font-size: 0.98rem;
+  color: var(--graphite);
+}
+
+.view-toggle {
+  display: inline-flex;
+  background: var(--bg-soft);
+  padding: 3px;
+  border-radius: 10px;
+  gap: 4px;
+}
+
+.toggle-pill {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toggle-pill.active {
+  background: var(--bg-card);
+  color: var(--sage-dark);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.logistics-focus-banner {
+  background: var(--sage-light);
+  color: var(--sage-dark);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.week-schedule-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.week-day-box {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--bg-card);
+}
+
+.week-day-box.is-today {
+  border-color: var(--sage-primary);
+  background: #f9fbfa;
+}
+
+.week-day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+}
+
+.today-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--sage-primary);
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
 /* Aba 2: Corpo & Métricas */
 .metrics-grid {
   display: grid;
@@ -453,7 +554,7 @@ body {
   margin-bottom: 8px;
 }
 
-/* Aba 4: Clima & Botões */
+/* Aba 4: Clima, Horizontes de Metas & Botões */
 .weather-card {
   background: linear-gradient(135deg, #4a6b5d 0%, #375247 100%);
   color: #ffffff;
@@ -495,6 +596,165 @@ body {
   background: rgba(255, 255, 255, 0.14);
   padding: 8px 12px;
   border-radius: 10px;
+}
+
+/* Painel de Metas em 5 Horizontes */
+.horizons-card {
+  margin-bottom: 14px;
+}
+
+.horizons-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.horizons-top h3 {
+  margin-bottom: 2px;
+}
+
+.horizon-counter {
+  background: var(--sage-light);
+  color: var(--sage-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.horizon-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.horizon-pill {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.horizon-pill.active {
+  background: var(--sage-primary);
+  border-color: var(--sage-primary);
+  color: #ffffff;
+}
+
+.add-goal-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.add-goal-form input {
+  flex: 1;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  font-size: 0.92rem;
+  color: var(--graphite);
+}
+
+.add-goal-form input:focus {
+  outline: none;
+  border-color: var(--sage-primary);
+  background: #ffffff;
+}
+
+.add-goal-btn {
+  padding: 10px 14px;
+  white-space: nowrap;
+}
+
+.goals-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.goal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 46px;
+  padding: 8px 10px;
+  background: var(--bg-page);
+  border-radius: 10px;
+}
+
+.goal-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.goal-main input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--sage-primary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.goal-text {
+  font-size: 0.92rem;
+  color: var(--graphite);
+  word-break: break-word;
+  cursor: pointer;
+}
+
+.goal-text.done {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.goal-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.icon-action-btn {
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-action-btn:hover {
+  border-color: var(--sage-primary);
+  color: var(--graphite);
+}
+
+.icon-action-btn.delete:hover {
+  border-color: var(--danger);
+  color: var(--danger);
 }
 
 .summary-list {
