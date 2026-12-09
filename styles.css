@@ -903,3 +903,35 @@ h1, h2, .compass-quote {
 .full-btn {
   width: 100%;
 }
+/* Água: 12 copos de 250 ml */
+.copos-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.copo {
+  min-height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  filter: grayscale(1);
+  opacity: 0.55;
+  transition: all 0.15s ease;
+}
+
+.copo.on {
+  background: var(--sage-soft);
+  border-color: var(--sage-primary);
+  filter: none;
+  opacity: 1;
+}
+
+.copos-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
