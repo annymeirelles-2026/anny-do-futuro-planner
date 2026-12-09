@@ -154,7 +154,8 @@ document.addEventListener("DOMContentLoaded", () => {
     waterDay: "",
     activeWorkout: "treinoA",
     reflectionIndex: null,
-    weeklyHistory: {}
+    weeklyHistory: {},
+    studyLog: {}
   };
 
   function loadState() {
@@ -167,7 +168,8 @@ document.addEventListener("DOMContentLoaded", () => {
         ...parsed,
         checks: parsed.checks || {},
         logisticsChecks: parsed.logisticsChecks || {},
-        weeklyHistory: parsed.weeklyHistory || {}
+        weeklyHistory: parsed.weeklyHistory || {},
+        studyLog: parsed.studyLog || {}
       };
     } catch (e) {
       return { ...defaultState };
@@ -604,6 +606,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("sumVision").textContent =
       visionDone + "/" + visionBoxes.length + " marcos";
 
+    renderTrilhaProgress();
     renderWeeklyConsistencyRow(dailyPct);
   }
 
@@ -700,12 +703,91 @@ document.addEventListener("DOMContentLoaded", () => {
     URL.revokeObjectURL(link.href);
   });
 
+  // =========================================================
+  // TRILHA DE ESTUDOS 60 DIAS (05/12/2026 a 02/02/2027)
+  // =========================================================
+  const TRILHA_INICIO = "2026-12-05";
+  const TRILHA_FIM = "2027-02-02";
+  const TRILHA_SEMANAS = [
+    { de: "2026-12-05", ate: "2026-12-12", fase: "Fase 1 • Base segura", tema: "Segredos e chaves + HTTP, APIs e códigos de status" },
+    { de: "2026-12-13", ate: "2026-12-19", fase: "Fase 1 • Base segura", tema: "Git e GitHub + fechar o Mentor e documentar sem segredos" },
+    { de: "2026-12-20", ate: "2026-12-26", fase: "Fase 2 • n8n em produção", tema: "n8n em produção: fluxo de erro, execuções, webhook (semana leve 24–25/12)" },
+    { de: "2026-12-27", ate: "2027-01-03", fase: "Fase 2 • n8n em produção", tema: "JavaScript para Code nodes + SQL (leve 31/12–01/01)" },
+    { de: "2027-01-04", ate: "2027-01-10", fase: "Fase 3 • Agentes de IA", tema: "Prompt engineering + RAG" },
+    { de: "2027-01-11", ate: "2027-01-18", fase: "Fase 3 • Agentes de IA", tema: "Tool-calling, memória e agente de atendimento para clínica" },
+    { de: "2027-01-19", ate: "2027-01-25", fase: "Fase 4 • Negócio e carreira", tema: "ESG e PNRS aplicados + proposta e precificação" },
+    { de: "2027-01-26", ate: "2027-02-02", fase: "Fase 4 • Negócio e carreira", tema: "LinkedIn, ATS e contato com 3 clientes-piloto" }
+  ];
+
+  function renderTrilha() {
+    const titulo = document.getElementById("trilhaTitulo");
+    if (!titulo) return;
+    const tema = document.getElementById("trilhaTema");
+    const blocos = document.getElementById("trilhaBlocos");
+    const badge = document.getElementById("trilhaBadge");
+    const diario = document.getElementById("trilhaDiario");
+
+    const dia = Math.round(
+      (Date.parse(todayIso) - Date.parse(TRILHA_INICIO)) / 86400000
+    ) + 1;
+    const semana = TRILHA_SEMANAS.find((s) => todayIso >= s.de && todayIso <= s.ate);
+
+    if (todayIso < TRILHA_INICIO) {
+      titulo.textContent = "A trilha começa em 05/12/2026";
+      tema.textContent = "";
+      blocos.innerHTML = "";
+    } else if (todayIso > TRILHA_FIM || !semana) {
+      titulo.textContent = "Trilha concluída";
+      tema.textContent = "Revise as entregas de cada fase e planeje a próxima trilha.";
+      blocos.innerHTML = "";
+    } else {
+      badge.textContent = "DIA " + dia + " DE 60 • " + semana.fase.toUpperCase();
+      titulo.textContent = "Hoje na trilha";
+      tema.textContent = "Tema da semana: " + semana.tema;
+      const dow = now.getDay();
+      let itens;
+      if (dow === 0) {
+        itens = ["Domingo livre: descanso. Se quiser, só revise o Diário de Continuidade."];
+      } else if (dow === 4) {
+        itens = [
+          "Manhã: corrida de 5 km e mercado",
+          "15h às 18h: prática nos projetos (sem o bloco das 11h)"
+        ];
+      } else {
+        itens = [
+          "11h às 13h: estudo guiado da trilha",
+          "15h às 18h: prática nos projetos"
+        ];
+      }
+      blocos.innerHTML = itens.map((t) => "<li>" + t + "</li>").join("");
+    }
+
+    diario.value = (state.studyLog && state.studyLog[todayIso]) || "";
+    diario.addEventListener("input", () => {
+      state.studyLog[todayIso] = diario.value;
+      saveState();
+    });
+    renderTrilhaProgress();
+  }
+
+  function renderTrilhaProgress() {
+    const fill = document.getElementById("trilhaBarFill");
+    if (!fill) return;
+    const boxes = Array.from(allCheckboxes).filter((cb) => /^t[1-5]_/.test(cb.dataset.key));
+    const done = boxes.filter((cb) => cb.checked).length;
+    const pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+    fill.style.width = pct + "%";
+    document.getElementById("trilhaProgressText").textContent =
+      "Trilha: " + done + "/" + boxes.length + " itens (" + pct + "%)";
+  }
+
   // INICIALIZAÇÃO
   syncCheckboxes();
   renderCycleModule();
   renderCompassBanner();
   renderLogistics();
   renderWorkout(state.activeWorkout);
+  renderTrilha();
   updateAllMetrics();
   fetchCaboFrioWeather();
 });
