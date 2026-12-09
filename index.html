@@ -1,476 +1,945 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <title>Anny do Futuro — Ritmo, Ciclo &amp; Estratégia</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <div class="app-container">
-    <!-- CABEÇALHO & PROGRESSO GLOBAL -->
-    <header class="app-header">
-      <div class="header-top">
-        <div>
-          <span class="badge-gold">ANNY DO FUTURO • HYŌSHI &amp; CICLO</span>
-          <h1>Bússola Diária &amp; Execução</h1>
-        </div>
-        <div class="header-date" id="currentDateDisplay">--/--/----</div>
-      </div>
+:root {
+  --bg-linen: #f7f4ef;
+  --bg-card: #fcfbf8;
+  --bg-sand: #efeae1;
+  --sage-primary: #4a6b5d;
+  --sage-dark: #365246;
+  --sage-soft: #e4ece8;
+  --graphite: #262b29;
+  --text-muted: #626966;
+  --gold-accent: #b89758;
+  --gold-soft: #f4ede0;
+  --border-subtle: #e2dcd2;
+  --danger: #b24a4a;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --shadow-soft: 0 4px 18px rgba(38, 43, 41, 0.05);
+}
 
-      <div class="progress-wrapper">
-        <div class="progress-info">
-          <span>Constância Diária (Anel da Terra)</span>
-          <strong id="progressText">0% (0/0)</strong>
-        </div>
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill" id="progressBarFill"></div>
-        </div>
-      </div>
-    </header>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
 
-    <!-- 1. MOTOR DE CICLO MENSTRUAL AUTOMÁTICO & SUCO FUNCIONAL -->
-    <section class="cycle-hero-card" aria-label="Ciclo Menstrual e Suco Funcional">
-      <div class="cycle-top-row">
-        <div>
-          <span class="cycle-eyebrow" id="cycleSeasonTag">ESTAÇÃO INTERIOR</span>
-          <h2 id="cycleDayTitle">Dia -- do Ciclo • Calculando...</h2>
-        </div>
-        <button type="button" class="btn-ghost-sm" id="toggleCycleConfigBtn" aria-expanded="false">
-          ⚙️ Configurar Ciclo
-        </button>
-      </div>
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-linen);
+  color: var(--graphite);
+  line-height: 1.5;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
 
-      <!-- Painel configurável recolhível -->
-      <div class="cycle-config-panel hidden" id="cycleConfigPanel">
-        <div class="config-fields">
-          <label class="config-field">
-            <span>Início do último ciclo (DUM)</span>
-            <input type="date" id="cycleStartInput" value="2026-11-22" />
-          </label>
-          <label class="config-field">
-            <span>Duração média (dias)</span>
-            <input type="number" id="cycleLengthInput" min="21" max="40" value="28" />
-          </label>
-        </div>
-        <button type="button" class="btn-primary full-btn" id="saveCycleBtn">
-          Salvar Ciclo no Dispositivo
-        </button>
-      </div>
+h1, h2, .compass-quote {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
 
-      <p class="cycle-energy-text" id="cycleEnergyDesc">
-        Sincronizando fisiologia cíclica e foco cognitivo...
-      </p>
+.app-container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 16px;
+}
 
-      <div class="juice-highlight-box">
-        <div class="juice-icon">🥤</div>
-        <div class="juice-info">
-          <strong id="cycleJuiceName">Suco Funcional da Fase</strong>
-          <p id="cycleJuiceRecipe">Ingredientes funcionais...</p>
-        </div>
-      </div>
-    </section>
+.hidden {
+  display: none !important;
+}
 
-    <!-- 2. BANNER FILOSÓFICO & MÍSTICO DIÁRIO -->
-    <section class="compass-banner" aria-label="Bússola Filosófica e Roda do Ano">
-      <div class="compass-meta-row">
-        <span class="ring-pill" id="ringBadge">⚔️ Anel da Terra • Constância</span>
-        <span class="wheel-pill" id="wheelMilestone">☀️ Roda do Ano (Sul)</span>
-      </div>
-      <blockquote class="compass-quote" id="hermeticQuote">
-        "Conheça as coisas pequenas e as coisas grandes; pelo movimento constante da Terra, constrói-se o caminho inabalável."
-      </blockquote>
-      <div class="compass-footer">
-        <span class="hermetic-label">Princípio Hermético do Ritmo • Go Rin no Sho</span>
-        <button type="button" class="link-action" id="nextReflectionBtn">↻ Outra reflexão</button>
-      </div>
-    </section>
+/* Cabeçalho */
+.app-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 14px;
+}
 
-    <!-- 3. NAVEGAÇÃO EM 4 ABAS -->
-    <nav class="tab-nav" role="tablist" aria-label="Seções do Planner">
-      <button type="button" class="tab-btn active" data-tab="organograma" role="tab" aria-selected="true">
-        1. Organograma &amp; Ritmo
-      </button>
-      <button type="button" class="tab-btn" data-tab="corpo" role="tab" aria-selected="false">
-        2. Corpo, KB &amp; Sucos
-      </button>
-      <button type="button" class="tab-btn" data-tab="prosa" role="tab" aria-selected="false">
-        3. Prosa Aí &amp; Propósito
-      </button>
-      <button type="button" class="tab-btn" data-tab="clima" role="tab" aria-selected="false">
-        4. Clima &amp; Resumo
-      </button>
-    </nav>
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
 
-    <!-- CONTEÚDO DAS ABAS -->
-    <main class="tab-content-area">
-      <!-- ABA 1: ORGANOGRAMA & RITMO (HYŌSHI) -->
-      <section id="tab-organograma" class="tab-panel active" role="tabpanel">
-        <div class="section-intro">
-          <h2>Ritmo Diário (Hyōshi)</h2>
-          <p>Quatro cadências definidas para alinhar neurobiologia, foco profundo e silêncio mental.</p>
-        </div>
+.badge-gold {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8c6d32;
+  background: var(--gold-soft);
+  border: 1px solid rgba(184, 151, 88, 0.35);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
 
-        <div class="flow-timeline">
-          <!-- Bloco 1 -->
-          <article class="flow-card">
-            <div class="flow-time">06h45 – 11h00 • Despertar, Cachorras &amp; Treino</div>
-            <h3>Bloco 1: Manhã, Cachorras, Café &amp; Movimento</h3>
-            <ul class="checklist">
-              <li>
-                <label class="check-item">
-                  <input type="checkbox" data-key="b1_luz" />
-                  <span>⏰ Despertador 06h45 (15 min para levantar) + luz solar matinal</span>
-                </label>
-              </li>
-              <li>
-                <label class="check-item">
-                  <input type="checkbox" data-key="b1_pets" />
-                  <span>🐕 Colocar a água do café para ferver + levar as cachorras para fazer xixi</span>
-                </label>
-              </li>
-              <li>
-                <label class="check-item">
-                  <input type="checkbox" data-key="b1_cafe" />
-                  <span>☕ Tomar o café lendo / vendo o jornal</span>
-                </label>
-              </li>
-              <li>
-                <label class="check-item">
-                  <input type="checkbox" data-key="b1_linfa" />
-                  <span>500ml de água + liberação linfática / mobilidade articular</span>
-                </label>
-              </li>
-              <li>
-                <label class="check-item">
-                  <input type="checkbox" data-key="b1_treino" />
-                  <span>Treino Kettlebell 10kg / Calistenia (35 min) ou Corrida 5km na orla</span>
-                </label>
-              </li>
-              <li>
-                <label class="check-item">
-                  <input type="checkbox" data-key="b1_suco" />
-                  <span>Suco funcional da fase + café da manhã proteico</span>
-                </label>
-              </li>
-            </ul>
-          </article>
+.app-header h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--graphite);
+}
 
-          <!-- Bloco 2 -->
-          <article class="flow-card">
-            <div class="flow-time">11h00 – 13h00 • Anel do Fogo</div>
-            <h3>Bloco 2: Estudos &amp; Foco Profundo Prosa Aí</h3>
-            <ul class="checklist">
-              <li>
-                <label class="check-item">
-                  <input type="checkbox" data-key="b2_n8n" />
-                  <span>Construção e testes de fluxos n8n, Evolution API e GitHub</span>
-                </label>
-              </li>
-              <li>
-                <label class="check-item">
-                  <input type="checkbox" data-key="b2_clientes" />
-                  <span>Prospecção ativa ou entrega dos 3 Clientes-Piloto</span>
-                </label>
-              </li>
-              <li>
-                <label class="check-item">
-                  <input type="checkbox" data-key="b2_foco" />
-                  <span>Bloco blindado sem notificações dispersivas</span>
-                </label>
-              </li>
-            </ul>
-          </article>
+.header-date {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-sand);
+  padding: 6px 12px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
 
-          <!-- Bloco 3 -->
-          <article class="flow-card">
-            <div class="flow-time">13h00 – 14h00 • Anel da Água</div>
-            <h3>Bloco 3: Almoço &amp; Pausa Restauradora</h3>
-            <ul class="checklist">
-              <li>
-                <label class="check-item">
-                  <input type="checkbox" data-key="b3_almoco" />
-                  <span>Refeição limpa, simples e proteica (longe de telas)</span>
-                </label>
-              </li>
-              <li>
-                <label class="check-item">
-                  <input type="checkbox" data-key="b3_pausa" />
-                  <span>Pausa cognitiva de 20 min (respiração ou descanso visual)</span>
-                </label>
-              </li>
-            </ul>
-          </article>
+.progress-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
 
-          <!-- Bloco 4 -->
-          <article class="flow-card">
-            <div class="flow-time">18h30 – 22h30 • Anel do Vazio</div>
-            <h3>Bloco 4: Casa (15 min) &amp; Ritual do Vazio (21h30)</h3>
-            <ul class="checklist">
-              <li>
-                <label class="check-item">
-                  <input type="checkbox" data-key="b4_casa15" />
-                  <span>Regra dos 15 Minutos da Casa: organizar 1 ambiente com música</span>
-                </label>
-              </li>
-              <li>
-                <label class="check-item">
-                  <input type="checkbox" data-key="b4_jantar" />
-                  <span>Jantar leve e proteico</span>
-                </label>
-              </li>
-              <li>
-                <label class="check-item">
-                  <input type="checkbox" data-key="b4_vazio" />
-                  <span>21h30 Ritual do Vazio: desligamento total de telas e silêncio mental</span>
-                </label>
-              </li>
-              <li>
-                <label class="check-item">
-                  <input type="checkbox" data-key="b4_sono" />
-                  <span>Dormir até 22h30 (8h de sono reparador)</span>
-                </label>
-              </li>
-            </ul>
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
 
-            <!-- Logística Semanal Integrada (Casa & Mercado) -->
-            <div class="logistics-subblock">
-              <div class="logistics-header">
-                <div>
-                  <span class="logistics-eyebrow">LOGÍSTICA CÍCLICA DA SEMANA</span>
-                  <h4 id="logisticsDayTitle">Foco de Hoje</h4>
-                </div>
-                <div class="view-toggle" role="group">
-                  <button type="button" class="toggle-pill active" data-logistics-view="today">Hoje</button>
-                  <button type="button" class="toggle-pill" data-logistics-view="week">Seg–Sáb</button>
-                </div>
-              </div>
-              <div id="logisticsContent"></div>
-            </div>
-          </article>
-        </div>
-      </section>
+.progress-info strong {
+  color: var(--sage-primary);
+}
 
-      <!-- ABA 2: CORPO, CALISTENIA & SUCOS -->
-      <section id="tab-corpo" class="tab-panel" role="tabpanel">
-        <div class="section-intro">
-          <h2>Corpo, Calistenia &amp; Nutrição Cíclica</h2>
-          <p>Protocolo anti-flacidez com Kettlebell 10kg, hidratação e suco da fase hormonal.</p>
-        </div>
+.progress-bar-bg {
+  width: 100%;
+  height: 10px;
+  background: var(--bg-sand);
+  border-radius: 999px;
+  overflow: hidden;
+}
 
-        <!-- Hidratação e Meta Proteica (115g/dia) -->
-        <div class="metrics-grid">
-          <div class="metric-card">
-            <div class="metric-header">
-              <span>💧 Água (12 copos de 250 ml = 3 L)</span>
-              <strong id="waterDisplay">0.00 L</strong>
-            </div>
-            <div class="copos-grid" id="coposGrid" role="group" aria-label="12 copos de 250 ml"></div>
-            <p class="copos-hint" id="coposHint">Toque no copo que você bebeu. Toque de novo para desmarcar.</p>
-            <div class="mini-bar-bg">
-              <div class="mini-bar-fill" id="waterBarFill"></div>
-            </div>
-          </div>
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--sage-primary), var(--gold-accent));
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
 
-          <div class="metric-card">
-            <div class="metric-header">
-              <span>🥩 Proteína (Meta: 115g/dia)</span>
-              <strong id="proteinDisplay">0g / 115g</strong>
-            </div>
-            <div class="protein-pills">
-              <label class="pill-check">
-                <input type="checkbox" data-key="prot_1" data-grams="30" />
-                <span>Café (30g)</span>
-              </label>
-              <label class="pill-check">
-                <input type="checkbox" data-key="prot_2" data-grams="35" />
-                <span>Almoço (35g)</span>
-              </label>
-              <label class="pill-check">
-                <input type="checkbox" data-key="prot_3" data-grams="25" />
-                <span>Whey/Lanche (25g)</span>
-              </label>
-              <label class="pill-check">
-                <input type="checkbox" data-key="prot_4" data-grams="25" />
-                <span>Jantar (25g)</span>
-              </label>
-            </div>
-            <div class="mini-bar-bg" style="margin-top: 10px;">
-              <div class="mini-bar-fill" id="proteinBarFill"></div>
-            </div>
-          </div>
-        </div>
+/* 1. Card Ciclo Menstrual & Suco Funcional */
+.cycle-hero-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--gold-accent);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 14px;
+}
 
-        <!-- Card Dedicado ao Suco Funcional da Fase Atual -->
-        <div class="card-box juice-detail-card">
-          <div class="juice-detail-header">
-            <span class="badge-gold" id="tab2JuicePhase">FASE ATUAL</span>
-            <h3 id="tab2JuiceName">Suco Funcional</h3>
-          </div>
-          <p class="juice-ingredients" id="tab2JuiceIngredients">Ingredientes...</p>
-          <p class="card-sub" id="tab2JuiceBenefit" style="margin-bottom: 0;">Benefício fisiológico...</p>
-        </div>
+.cycle-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
 
-        <!-- Seletor de Treino -->
-        <div class="workout-selector" role="group" aria-label="Selecionar treino">
-          <button type="button" class="workout-tab active" data-workout="treinoA">
-            Treino A • Glúteos/Pernas
-          </button>
-          <button type="button" class="workout-tab" data-workout="treinoB">
-            Treino B • Braços/Costas/Abd
-          </button>
-          <button type="button" class="workout-tab" data-workout="cardio5k">
-            Cardio • 5km Orla
-          </button>
-        </div>
+.cycle-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--sage-primary);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
 
-        <div class="card-box" id="workoutDetailCard"></div>
-      </section>
+.cycle-hero-card h2 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--graphite);
+  line-height: 1.2;
+}
 
-      <!-- ABA 3: PROSA AÍ & PROPÓSITO -->
-      <section id="tab-prosa" class="tab-panel" role="tabpanel">
-        <div class="section-intro">
-          <h2>Prosa Aí &amp; Visão de 3 Anos</h2>
-          <p>Execução comercial dos 3 Clientes-Piloto, liberdade financeira e impacto socioambiental.</p>
-        </div>
+.btn-ghost-sm {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-linen);
+  color: var(--graphite);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
 
-        <!-- Painel de Metas Financeiras -->
-        <div class="finance-grid">
-          <div class="finance-card safety">
-            <span class="finance-label">Piso de Segurança Mensal</span>
-            <strong class="finance-value">R$ 2.360 / mês</strong>
-            <small>Base essencial coberta para independência operacional</small>
-          </div>
-          <div class="finance-card prosperity">
-            <span class="finance-label">Meta de Prosperidade</span>
-            <strong class="finance-value">R$ 6.000+ / mês</strong>
-            <small>Recorrência B2B Prosa Aí + consultoria + reserva</small>
-          </div>
-        </div>
+.cycle-config-panel {
+  background: var(--bg-linen);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin: 10px 0 12px;
+}
 
-        <!-- Checklist dos 3 Clientes-Piloto -->
-        <div class="card-box" style="margin-bottom: 14px;">
-          <h3>Checklist dos 3 Clientes-Piloto (Prosa Aí)</h3>
-          <p class="card-sub">Validação estruturada de atendimento e agendamento inteligente via WhatsApp + n8n.</p>
+.config-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
 
-          <div class="pilot-list">
-            <div class="pilot-group">
-              <h4>Cliente-Piloto #1 (Clínica / Saúde / Estética)</h4>
-              <div class="pilot-steps">
-                <label class="check-item"><input type="checkbox" data-key="p1_prosp" /><span>1. Prospecção &amp; Abordagem</span></label>
-                <label class="check-item"><input type="checkbox" data-key="p1_diag" /><span>2. Diagnóstico de gargalos</span></label>
-                <label class="check-item"><input type="checkbox" data-key="p1_n8n" /><span>3. Fluxo n8n + Evolution API no ar</span></label>
-                <label class="check-item"><input type="checkbox" data-key="p1_metricas" /><span>4. Métricas de 30 dias</span></label>
-                <label class="check-item"><input type="checkbox" data-key="p1_conv" /><span>5. Conversão em contrato recorrente</span></label>
-              </div>
-            </div>
+.config-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
 
-            <div class="pilot-group">
-              <h4>Cliente-Piloto #2 (Escritório / Serviços Especializados)</h4>
-              <div class="pilot-steps">
-                <label class="check-item"><input type="checkbox" data-key="p2_prosp" /><span>1. Prospecção &amp; Abordagem</span></label>
-                <label class="check-item"><input type="checkbox" data-key="p2_diag" /><span>2. Diagnóstico de gargalos</span></label>
-                <label class="check-item"><input type="checkbox" data-key="p2_n8n" /><span>3. Fluxo n8n + Evolution API no ar</span></label>
-                <label class="check-item"><input type="checkbox" data-key="p2_metricas" /><span>4. Métricas de 30 dias</span></label>
-                <label class="check-item"><input type="checkbox" data-key="p2_conv" /><span>5. Conversão em contrato recorrente</span></label>
-              </div>
-            </div>
+.config-field input {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 0.92rem;
+  color: var(--graphite);
+}
 
-            <div class="pilot-group">
-              <h4>Cliente-Piloto #3 (Negócio Local / Operação Recorrente)</h4>
-              <div class="pilot-steps">
-                <label class="check-item"><input type="checkbox" data-key="p3_prosp" /><span>1. Prospecção &amp; Abordagem</span></label>
-                <label class="check-item"><input type="checkbox" data-key="p3_diag" /><span>2. Diagnóstico de gargalos</span></label>
-                <label class="check-item"><input type="checkbox" data-key="p3_n8n" /><span>3. Fluxo n8n + Evolution API no ar</span></label>
-                <label class="check-item"><input type="checkbox" data-key="p3_metricas" /><span>4. Métricas de 30 dias</span></label>
-                <label class="check-item"><input type="checkbox" data-key="p3_conv" /><span>5. Conversão em contrato recorrente</span></label>
-              </div>
-            </div>
-          </div>
-        </div>
+.cycle-energy-text {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
 
-        <!-- Visão de 3 Anos: Projeto Socioambiental & Reciclagem -->
-        <div class="card-box vision-card">
-          <span class="badge-gold">HORIZONTE 2027–2029 • LEGADO</span>
-          <h3 style="margin-top: 6px;">Visão de 3 Anos: Projeto Socioambiental &amp; Reciclagem</h3>
-          <p class="card-sub">
-            Unir automação inteligente (n8n + agentes de IA) à economia circular, cooperativas de reciclagem e rastreabilidade ESG.
-          </p>
-          <div class="pilot-steps">
-            <label class="check-item">
-              <input type="checkbox" data-key="v3_mapeamento" />
-              <span>Mapear cooperativas de reciclagem e pontos de coleta na Região dos Lagos</span>
-            </label>
-            <label class="check-item">
-              <input type="checkbox" data-key="v3_fluxo" />
-              <span>Desenhar fluxo de triagem, agendamento de coleta e relatórios ESG via WhatsApp</span>
-            </label>
-            <label class="check-item">
-              <input type="checkbox" data-key="v3_parceria" />
-              <span>Estruturar piloto social com métricas de volume reciclado e geração de renda</span>
-            </label>
-            <label class="check-item">
-              <input type="checkbox" data-key="v3_escala" />
-              <span>Consolidar modelo replicável para empresas e municípios</span>
-            </label>
-          </div>
-        </div>
-      </section>
+.juice-highlight-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--sage-soft);
+  border: 1px solid rgba(74, 107, 93, 0.22);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
 
-      <!-- ABA 4: CLIMA & RESUMO -->
-      <section id="tab-clima" class="tab-panel" role="tabpanel">
-        <div class="section-intro">
-          <h2>Clima em Cabo Frio &amp; Resumo Semanal</h2>
-          <p>Condições locais, mapa de constância semanal e backup completo dos seus dados.</p>
-        </div>
+.juice-icon {
+  font-size: 1.7rem;
+  flex-shrink: 0;
+}
 
-        <!-- Clima de Cabo Frio -->
-        <div class="weather-card">
-          <div class="weather-main">
-            <div>
-              <span class="weather-city">📍 Cabo Frio, RJ</span>
-              <div class="weather-temp" id="weatherTemp">25°C</div>
-              <div class="weather-desc" id="weatherDesc">Carregando previsão local...</div>
-            </div>
-            <div class="weather-icon" id="weatherIcon">⛅</div>
-          </div>
-          <div class="weather-meta" id="weatherMeta">
-            Sincronizando condições climáticas da orla...
-          </div>
-        </div>
+.juice-info strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--sage-dark);
+  margin-bottom: 2px;
+}
 
-        <!-- Resumo Semanal de Constância -->
-        <div class="card-box" style="margin-bottom: 14px;">
-          <h3>Resumo Semanal de Constância</h3>
-          <p class="card-sub">Acompanhamento visual dos dias ativos na semana atual (meta mínima: 80% de ritmo).</p>
+.juice-info p {
+  font-size: 0.85rem;
+  color: var(--graphite);
+}
 
-          <div class="week-consistency-row" id="weekConsistencyRow"></div>
+/* 2. Banner Filosófico & Místico */
+.compass-banner {
+  background: linear-gradient(145deg, #2b3330 0%, #374640 100%);
+  color: #f7f4ef;
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(184, 151, 88, 0.35);
+}
 
-          <ul class="summary-list">
-            <li>Dia do Ciclo &amp; Fase: <strong id="sumCycle">--</strong></li>
-            <li>Ritmo Diário (Hyōshi): <strong id="sumDaily">0%</strong></li>
-            <li>Hidratação Hoje: <strong id="sumWater">0.00 L / 3.00 L</strong></li>
-            <li>Meta Proteica: <strong id="sumProtein">0g / 115g</strong></li>
-            <li>Clientes-Piloto Prosa Aí: <strong id="sumPilots">0/15 etapas</strong></li>
-            <li>Visão Socioambiental (3 Anos): <strong id="sumVision">0/4 marcos</strong></li>
-          </ul>
+.compass-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
 
-          <div class="action-buttons">
-            <button type="button" class="btn-primary full-btn" id="exportJsonBtn">
-              📦 Exportar Backup JSON
-            </button>
-            <button type="button" class="btn-danger full-btn" id="resetDayBtn">
-              🔄 Resetar Dia (Preservar Ciclo, Pilotos &amp; Visão)
-            </button>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
+.ring-pill,
+.wheel-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
 
-  <script src="app.js"></script>
-</body>
-</html>
+.ring-pill {
+  background: rgba(184, 151, 88, 0.22);
+  color: #f3dfb6;
+  border: 1px solid rgba(184, 151, 88, 0.4);
+}
+
+.wheel-pill {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e4ece8;
+}
+
+.compass-quote {
+  font-size: 1.22rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.compass-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 10px;
+  font-size: 0.78rem;
+  color: #cfd8d4;
+}
+
+.link-action {
+  background: none;
+  border: none;
+  color: #f3dfb6;
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+/* 3. Abas de Navegação (Mobile-First) */
+.tab-nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 640px) {
+  .tab-nav {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.tab-btn {
+  min-height: 48px;
+  padding: 10px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-btn.active {
+  background: var(--sage-primary);
+  border-color: var(--sage-primary);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(74, 107, 93, 0.25);
+}
+
+/* Painéis */
+.tab-panel {
+  display: none;
+  animation: fadeIn 0.22s ease;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-intro {
+  margin-bottom: 14px;
+}
+
+.section-intro h2 {
+  font-size: 1.45rem;
+  margin-bottom: 2px;
+}
+
+.section-intro p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Cards & Timeline */
+.flow-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flow-card,
+.card-box,
+.metric-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+.flow-card {
+  border-left: 4px solid var(--sage-primary);
+}
+
+.flow-time {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--sage-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.flow-card h3,
+.card-box h3 {
+  font-size: 1.04rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* Checklists confortáveis para toque no iPhone */
+.checklist,
+.pilot-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-linen);
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.92rem;
+  transition: border-color 0.2s ease;
+}
+
+.check-item:hover {
+  border-color: var(--border-subtle);
+}
+
+.check-item input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--sage-primary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.check-item input[type="checkbox"]:checked + span {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Sub-bloco Logística da Semana */
+.logistics-subblock {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.logistics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.logistics-eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #8c6d32;
+}
+
+.logistics-header h4 {
+  font-size: 0.96rem;
+  color: var(--graphite);
+}
+
+.view-toggle {
+  display: inline-flex;
+  background: var(--bg-sand);
+  padding: 3px;
+  border-radius: 10px;
+  gap: 4px;
+}
+
+.toggle-pill {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle-pill.active {
+  background: #ffffff;
+  color: var(--sage-dark);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.logistics-focus-banner {
+  background: var(--gold-soft);
+  color: #6f5422;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.week-schedule-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.week-day-box {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #ffffff;
+}
+
+.week-day-box.is-today {
+  border-color: var(--sage-primary);
+  background: #f8fbf9;
+}
+
+.week-day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.86rem;
+}
+
+.today-chip {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--sage-primary);
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* Aba 2: Corpo, Água, Proteína & Treinos */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 600px) {
+  .metrics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.metric-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 0.92rem;
+}
+
+.water-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mini-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-sand);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.mini-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--sage-primary);
+  transition: width 0.25s ease;
+}
+
+.protein-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.pill-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 10px;
+  background: var(--bg-linen);
+  border-radius: 10px;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.pill-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--sage-primary);
+}
+
+.juice-detail-card {
+  margin-bottom: 14px;
+  border-left: 4px solid var(--gold-accent);
+}
+
+.juice-ingredients {
+  font-weight: 600;
+  color: var(--sage-dark);
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+
+.workout-selector {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 600px) {
+  .workout-selector {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.workout-tab {
+  min-height: 48px;
+  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--graphite);
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.workout-tab.active {
+  background: var(--sage-soft);
+  border-color: var(--sage-primary);
+  color: var(--sage-dark);
+}
+
+.exercise-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.exercise-item {
+  padding: 12px;
+  background: var(--bg-linen);
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.exercise-sets {
+  font-weight: 700;
+  color: var(--sage-primary);
+  white-space: nowrap;
+}
+
+/* Aba 3: Finanças, Pilotos & Visão */
+.finance-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 600px) {
+  .finance-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.finance-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.finance-card.safety {
+  border-top: 4px solid var(--graphite);
+}
+
+.finance-card.prosperity {
+  border-top: 4px solid var(--gold-accent);
+}
+
+.finance-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.finance-value {
+  font-size: 1.35rem;
+  color: var(--graphite);
+}
+
+.finance-card small {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.card-sub {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.pilot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pilot-group {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pilot-group:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.pilot-group h4 {
+  font-size: 0.95rem;
+  color: var(--sage-dark);
+  margin-bottom: 8px;
+}
+
+.vision-card {
+  border-top: 4px solid var(--sage-primary);
+}
+
+/* Aba 4: Clima & Resumo Semanal */
+.weather-card {
+  background: linear-gradient(135deg, #4a6b5d 0%, #344e43 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-soft);
+}
+
+.weather-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.weather-city {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.weather-temp {
+  font-size: 2.1rem;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.weather-desc {
+  font-size: 0.95rem;
+}
+
+.weather-icon {
+  font-size: 2.8rem;
+}
+
+.weather-meta {
+  font-size: 0.84rem;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.week-consistency-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.day-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  border-radius: 10px;
+  background: var(--bg-linen);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.75rem;
+}
+
+.day-badge.active-day {
+  background: var(--sage-soft);
+  border-color: var(--sage-primary);
+  color: var(--sage-dark);
+  font-weight: 700;
+}
+
+.day-badge.is-today {
+  box-shadow: 0 0 0 2px var(--gold-accent);
+}
+
+.summary-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.summary-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--bg-linen);
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+/* Botões confortáveis para toque no iPhone */
+.btn-primary,
+.btn-outline,
+.btn-danger {
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: opacity 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--sage-primary);
+  color: #ffffff;
+}
+
+.btn-outline {
+  background: #ffffff;
+  border-color: var(--border-subtle);
+  color: var(--graphite);
+}
+
+.btn-danger {
+  background: #fdf3f2;
+  border-color: #e9c9c7;
+  color: var(--danger);
+}
+
+.btn-primary:active,
+.btn-outline:active,
+.btn-danger:active {
+  opacity: 0.85;
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.full-btn {
+  width: 100%;
+}
+/* Água: 12 copos de 250 ml */
+.copos-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.copo {
+  min-height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  filter: grayscale(1);
+  opacity: 0.55;
+  transition: all 0.15s ease;
+}
+
+.copo.on {
+  background: var(--sage-soft);
+  border-color: var(--sage-primary);
+  filter: none;
+  opacity: 1;
+}
+
+.copos-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* Trilha de estudos */
+.trilha-hoje { margin-bottom: 14px; }
+.trilha-blocos { list-style: none; padding: 0; margin: 8px 0 12px; display: grid; gap: 6px; font-size: 0.92rem; }
+.trilha-progress { height: 8px; border-radius: 8px; background: rgba(128,128,128,0.2); overflow: hidden; margin: 6px 0; }
+.trilha-progress-fill { height: 100%; width: 0; background: currentColor; opacity: 0.7; transition: width .3s; }
+.trilha-diario { width: 100%; box-sizing: border-box; font: inherit; padding: 10px; border-radius: 8px; border: 1px solid rgba(128,128,128,0.4); background: transparent; color: inherit; resize: vertical; }
+.pilot-group h4 small { font-weight: 400; opacity: 0.7; margin-left: 6px; }
