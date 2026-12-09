@@ -117,13 +117,25 @@
         <div class="flow-timeline">
           <!-- Bloco 1 -->
           <article class="flow-card">
-            <div class="flow-time">06h45 – 08h15 • Despertar &amp; Linfa</div>
-            <h3>Bloco 1: Ativação, Drenagem &amp; Movimento</h3>
+            <div class="flow-time">06h45 – 11h00 • Despertar, Cachorras &amp; Treino</div>
+            <h3>Bloco 1: Manhã, Cachorras, Café &amp; Movimento</h3>
             <ul class="checklist">
               <li>
                 <label class="check-item">
                   <input type="checkbox" data-key="b1_luz" />
-                  <span>Despertar sem telas + luz solar matinal (ancoragem circadiana)</span>
+                  <span>⏰ Despertador 06h45 (15 min para levantar) + luz solar matinal</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" data-key="b1_pets" />
+                  <span>🐕 Colocar a água do café para ferver + levar as cachorras para fazer xixi</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" data-key="b1_cafe" />
+                  <span>☕ Tomar o café lendo / vendo o jornal</span>
                 </label>
               </li>
               <li>
@@ -149,8 +161,8 @@
 
           <!-- Bloco 2 -->
           <article class="flow-card">
-            <div class="flow-time">08h30 – 12h30 • Anel do Fogo</div>
-            <h3>Bloco 2: Foco Profundo Prosa Aí</h3>
+            <div class="flow-time">11h00 – 13h00 • Anel do Fogo</div>
+            <h3>Bloco 2: Estudos &amp; Foco Profundo Prosa Aí</h3>
             <ul class="checklist">
               <li>
                 <label class="check-item">
@@ -175,7 +187,7 @@
 
           <!-- Bloco 3 -->
           <article class="flow-card">
-            <div class="flow-time">12h30 – 14h00 • Anel da Água</div>
+            <div class="flow-time">13h00 – 14h00 • Anel da Água</div>
             <h3>Bloco 3: Almoço &amp; Pausa Restauradora</h3>
             <ul class="checklist">
               <li>
@@ -253,13 +265,11 @@
         <div class="metrics-grid">
           <div class="metric-card">
             <div class="metric-header">
-              <span>💧 Água (Meta: 2,8L)</span>
+              <span>💧 Água (12 copos de 250 ml = 3 L)</span>
               <strong id="waterDisplay">0.00 L</strong>
             </div>
-            <div class="water-controls">
-              <button type="button" class="btn-outline" id="waterMinusBtn">- 350ml</button>
-              <button type="button" class="btn-primary" id="waterPlusBtn">+ 350ml</button>
-            </div>
+            <div class="copos-grid" id="coposGrid" role="group" aria-label="12 copos de 250 ml"></div>
+            <p class="copos-hint" id="coposHint">Toque no copo que você bebeu. Toque de novo para desmarcar.</p>
             <div class="mini-bar-bg">
               <div class="mini-bar-fill" id="waterBarFill"></div>
             </div>
@@ -442,7 +452,7 @@
           <ul class="summary-list">
             <li>Dia do Ciclo &amp; Fase: <strong id="sumCycle">--</strong></li>
             <li>Ritmo Diário (Hyōshi): <strong id="sumDaily">0%</strong></li>
-            <li>Hidratação Hoje: <strong id="sumWater">0.00 L / 2.80 L</strong></li>
+            <li>Hidratação Hoje: <strong id="sumWater">0.00 L / 3.00 L</strong></li>
             <li>Meta Proteica: <strong id="sumProtein">0g / 115g</strong></li>
             <li>Clientes-Piloto Prosa Aí: <strong id="sumPilots">0/15 etapas</strong></li>
             <li>Visão Socioambiental (3 Anos): <strong id="sumVision">0/4 marcos</strong></li>
