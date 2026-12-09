@@ -151,6 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
     logisticsChecks: {},
     logisticsView: "today",
     waterLiters: 0,
+    waterDay: "",
     activeWorkout: "treinoA",
     reflectionIndex: null,
     weeklyHistory: {}
@@ -186,6 +187,13 @@ document.addEventListener("DOMContentLoaded", () => {
     String(now.getMonth() + 1).padStart(2, "0"),
     String(now.getDate()).padStart(2, "0")
   ].join("-");
+
+  // Água zera sozinha a cada novo dia
+  if (state.waterDay !== todayIso) {
+    state.waterLiters = 0;
+    state.waterDay = todayIso;
+    saveState();
+  }
 
   const dateDisplay = document.getElementById("currentDateDisplay");
   if (dateDisplay) {
@@ -436,19 +444,32 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Água (Meta 2,8L)
-  const WATER_GOAL = 2.8;
-  document.getElementById("waterPlusBtn").addEventListener("click", () => {
-    state.waterLiters = Math.min(5.0, +(state.waterLiters + 0.35).toFixed(2));
-    saveState();
-    updateAllMetrics();
-  });
+  // Água: 12 copos de 250 ml = 3 L
+  const WATER_GOAL = 3;
+  const GLASS_L = 0.25;
+  const GLASSES = 12;
+  const coposGrid = document.getElementById("coposGrid");
 
-  document.getElementById("waterMinusBtn").addEventListener("click", () => {
-    state.waterLiters = Math.max(0, +(state.waterLiters - 0.35).toFixed(2));
-    saveState();
-    updateAllMetrics();
-  });
+  function renderCopos() {
+    const filled = Math.min(GLASSES, Math.round(state.waterLiters / GLASS_L));
+    coposGrid.innerHTML = "";
+    for (let i = 0; i < GLASSES; i++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "copo" + (i < filled ? " on" : "");
+      b.setAttribute("aria-pressed", String(i < filled));
+      b.setAttribute("aria-label", "Copo " + (i + 1) + " de " + GLASSES);
+      b.textContent = "💧";
+      b.addEventListener("click", () => {
+        const cur = Math.round(state.waterLiters / GLASS_L);
+        state.waterLiters = (cur === i + 1 ? i : i + 1) * GLASS_L;
+        state.waterDay = todayIso;
+        saveState();
+        updateAllMetrics();
+      });
+      coposGrid.appendChild(b);
+    }
+  }
 
   // Seletor de Treinos
   const workoutTabs = document.querySelectorAll(".workout-tab");
@@ -546,10 +567,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 2. Água
     const waterPct = Math.min(100, Math.round((state.waterLiters / WATER_GOAL) * 100));
-    document.getElementById("waterDisplay").textContent = state.waterLiters.toFixed(2) + " L";
+    const copos = Math.round(state.waterLiters / GLASS_L);
+    document.getElementById("waterDisplay").textContent =
+      copos + "/" + GLASSES + " • " + state.waterLiters.toFixed(2) + " L";
     document.getElementById("waterBarFill").style.width = waterPct + "%";
     document.getElementById("sumWater").textContent =
-      state.waterLiters.toFixed(2) + " L / 2.80 L";
+      state.waterLiters.toFixed(2) + " L / 3.00 L";
+    renderCopos();
 
     // 3. Proteína (Meta 115g/dia)
     const protBoxes = Array.from(allCheckboxes).filter((cb) =>
@@ -646,6 +670,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
     state.waterLiters = 0;
+    state.waterDay = todayIso;
     saveState();
     syncCheckboxes();
     updateAllMetrics();
